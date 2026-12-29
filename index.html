@@ -321,7 +321,7 @@ body.travel-failed .p-bottle .bottle-art,body.travel-failed .tunnel-bottle .bott
   #storyDock{width:148px;right:24px;top:112px}
 }
 @media(max-width:680px){
-  #homeDock{width:min(29vh,178px)}
+  #homeDock{top:55.5%;width:min(23vh,158px)}
   .p-bottle{width:min(29vh,200px)}
   .story-text{max-width:calc(100% - 104px)} .stats{padding-right:0}
   #storyDock{width:86px;right:16px;top:96px}
@@ -357,11 +357,11 @@ body.travel-failed .p-bottle .bottle-art,body.travel-failed .tunnel-bottle .bott
   .filters{gap:8px;margin-bottom:4px}
   .filters button{padding:9px 15px;letter-spacing:.16em;font-size:10px}
   .wrap{padding:0 20px}
-  .home-left{left:20px;top:15%;max-width:250px}
-  .home-left h1{font-size:23px}
-  .home-counter{margin-top:16px;padding:7px 13px;font-size:11px}
+  .home-left{left:20px;top:112px;max-width:250px}
+  .home-left h1{font-size:23px;margin-top:12px}
+  .home-counter{margin-top:14px;padding:7px 13px;font-size:11px}
   .home-right{display:none}
-  .bottle-item{width:min(34vh,200px);top:41%}
+  .bottle-item{width:min(26vh,176px);top:55.5%}
   #sealWrap{width:165vw;bottom:-30vh}
   .home-info{bottom:3vh}
   .home-info h2{font-size:44px}
@@ -1047,7 +1047,7 @@ function layoutCarousel(){
   items.forEach(function(el,i){
     var d=wrapDist(i-u),ad=Math.abs(d);
     var x=d*spacing;
-    var y=-d*h*0.085+ad*ad*h*0.012;
+    var y=w<680?-d*h*0.045+ad*ad*h*0.008:-d*h*0.085+ad*ad*h*0.012;
     var s=Math.max(0.32,1-ad*0.30);
     var op=ad>2.7?0:Math.max(0,1-Math.max(0,ad-1.7)*0.75);
     if(!document.body.classList.contains("travel-failed")){var cf=Math.max(0,Math.min(1,(ad-0.16)/0.42));op*=cf*cf*(3-2*cf);} /* centre par travelling photo bottle hai */
