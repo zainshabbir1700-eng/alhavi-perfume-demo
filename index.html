@@ -25,10 +25,10 @@ a{color:inherit;text-decoration:none}
 #preloader.done{opacity:0;visibility:hidden;pointer-events:none}
 #introCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:4;pointer-events:none}
 #introStage{position:absolute;inset:0;z-index:2;pointer-events:none}
-#intro3d{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;transition:opacity .5s ease}
-#intro3d.on{opacity:1}
-#introBottle{transition:opacity .5s ease}
-#introBottle.hide{opacity:0}
+#intro3d{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .25s ease}
+#intro3d.on{opacity:1;visibility:visible}
+#introBottle{opacity:0;visibility:hidden;transition:opacity .25s ease}
+#introBottle.show{opacity:1;visibility:visible}
 #introBottle{position:absolute;left:50%;top:50%;width:min(88vw,calc(62vh*.5625),380px);aspect-ratio:1152/2048;transform:translate(-50%,-50%);will-change:transform}
 #introBottle img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;user-select:none;-webkit-user-drag:none;will-change:opacity,transform;
   /* photo ke kinare page ke cream background mein ghul jayein, kinara nazar na aaye */
@@ -831,7 +831,7 @@ var pre=$("#preloader");
   var veil=$("#mistVeil"),canvas=$("#introCanvas"),bottle=$("#introBottle");
   var capOn=$("#introCapOn"),capOff=$("#introCapOff");
   var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var phase="run",raf=0,t0=performance.now(),tSkip=0;
+  var phase="run",raf=0,t0=0,tSkip=0,started=false,mode=null,failsafe=0;
   document.documentElement.style.overflow="hidden";
   function unlock(){document.documentElement.style.overflow=""}
   function closePre(){
@@ -847,8 +847,23 @@ var pre=$("#preloader");
     setTimeout(closePre,1450);
   }
   $("#skipBtn").addEventListener("click",function(ev){ev.stopPropagation();closePre();});
-  setTimeout(closePre,9500); /* failsafe, kabhi atke na */
+  failsafe=setTimeout(closePre,15000); /* 3D load wait + intro, kabhi atke na */
   if(reduced){ setTimeout(reveal,350); return; }
+  /* Intro tabhi shuru hota hai jab 3D ready ho. Tab tak sirf logo/tagline/cream
+     background dikhta hai, photo bottle bilkul nazar nahi aati. WebGL fail ya
+     6 second se zyada load ho to photo bottle poora intro chalati hai aur
+     baad mein 3D ready ho bhi jaye to bottle beech mein nahi badalti. */
+  function begin(m){
+    if(started||phase!=="run")return;
+    started=true;mode=m;t0=performance.now();
+    clearTimeout(failsafe);failsafe=setTimeout(closePre,9500);
+    if(mode==="3d"){document.getElementById("intro3d").classList.add("on");}
+    else{bottle.classList.add("show");}
+    raf=requestAnimationFrame(tick);
+  }
+  window.__introBegin3D=function(){begin("3d");};
+  window.__introBeginPhoto=function(){begin("photo");};
+  setTimeout(function(){begin("photo");},6000);
 
   /* Spray canvas: asal perfume jaisi bareek mist, nozzle hole se upar-bahir ki taraf.
      Particles chhote (max ~0.9px radius), sunehray gole bilkul nahi. */
@@ -888,16 +903,13 @@ var pre=$("#preloader");
     var scale=.985+.03*easeInOut(clamp01((t-.2)/2.0));
     var pressT=clamp01((t-3.55)/.16);
     var pressY=Math.sin(pressT*Math.PI)*3;
-    bottle.style.transform="translate(-50%,calc(-50% + "+(bob+pressY).toFixed(2)+"px)) scale("+scale.toFixed(4)+")";
-
-    var capT=easeInOut(clamp01((t-2.5)/.9));
-    capOn.style.opacity=(1-capT).toFixed(3);
-    capOff.style.opacity=capT.toFixed(3);
-    capOff.style.transform="scale("+(1.02-.02*capT).toFixed(4)+")";
-
-    if(window.__intro3D&&window.__intro3D.ready){
-      document.getElementById("intro3d").classList.add("on");
-      bottle.classList.add("hide");
+    if(mode==="photo"){
+      bottle.style.transform="translate(-50%,calc(-50% + "+(bob+pressY).toFixed(2)+"px)) scale("+scale.toFixed(4)+")";
+      var capT=easeInOut(clamp01((t-2.5)/.9));
+      capOn.style.opacity=(1-capT).toFixed(3);
+      capOff.style.opacity=capT.toFixed(3);
+      capOff.style.transform="scale("+(1.02-.02*capT).toFixed(4)+")";
+    }else if(mode==="3d"&&window.__intro3D){
       window.__intro3D.setTime(t);
     }
     ctx.clearRect(0,0,W,H);
@@ -905,7 +917,7 @@ var pre=$("#preloader");
       var st=t-3.72,rect=bottle.getBoundingClientRect();
       /* nozzle hole photo ke 50% x, 23.7% y par hai */
       var ox=rect.left+rect.width/2,oy=rect.top+rect.height*.237;
-      if(window.__nozzlePos){ox=window.__nozzlePos.x;oy=window.__nozzlePos.y;}
+      if(mode==="3d"&&window.__nozzlePos){ox=window.__nozzlePos.x;oy=window.__nozzlePos.y;}
       var fade=st>1.05?Math.max(0,1-(st-1.05)/.65):1;
       mist.forEach(function(m){
         var mt=st-m.delay;if(mt<0)return;
@@ -931,8 +943,8 @@ var pre=$("#preloader");
     }
     if(t>=4.85&&phase==="run")reveal();
   }
-  raf=requestAnimationFrame(tick);
   pre.addEventListener("click",function(){
+    if(!started)return;
     var t=(performance.now()-t0)/1000+tSkip;
     if(t<3.55)tSkip+=3.55-t;          /* tap = seedha press/spray par */
     else if(phase==="run")reveal();   /* spray ke doran tap = home */
@@ -1505,8 +1517,9 @@ updateTunnel();
 
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 <script type="module">
-/* Asal 3D bottle: sheeshe ki body, andar liquid, ek gold cap, nozzle.
-   Photo fallback tab tak dikhta hai jab tak 3D ready na ho; fail ho to photo hi rehta hai. */
+/* Asal 3D bottle: halki shaffaf amber sheeshe ki body, andar liquid, cream
+   label, ek gol gold cap, nozzle. Intro 3D ready honay par hi shuru hota hai;
+   photo fallback sirf WebGL fail honay par poora intro chalata hai. */
 try{
   const THREE=await import('three');
   const {RoundedBoxGeometry}=await import('three/addons/geometries/RoundedBoxGeometry.js');
@@ -1515,7 +1528,7 @@ try{
   const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
   renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
   renderer.toneMapping=THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure=1.12;
+  renderer.toneMappingExposure=1.28;
   host.appendChild(renderer.domElement);
   const scene=new THREE.Scene();
   scene.background=new THREE.Color(0xeee4da); /* cream, kaanch ki refraction roshan rahe */
@@ -1523,79 +1536,90 @@ try{
   scene.environment=pmrem.fromScene(new RoomEnvironment(),.04).texture;
   const camera=new THREE.PerspectiveCamera(36,1,.1,50);
   camera.position.set(0,.15,7.2);camera.lookAt(0,0,0);
-  scene.add(new THREE.AmbientLight(0xfff2df,.55));
+  scene.add(new THREE.AmbientLight(0xfff2df,.85));
+  scene.add(new THREE.HemisphereLight(0xfff6e8,0xe8d3ae,.7));
   const key=new THREE.DirectionalLight(0xffffff,2.4);key.position.set(3.5,4.5,5);scene.add(key);
   const rim=new THREE.DirectionalLight(0xffd9a0,1.5);rim.position.set(-4,2,-3);scene.add(rim);
   const fill=new THREE.PointLight(0xffe6c4,12,20);fill.position.set(-2.5,-1,4);scene.add(fill);
 
   const bottle=new THREE.Group();scene.add(bottle);
-  /* Sheeshe ki body */
+  /* Halki shaffaf amber kaanch ki body — gehri opaque brown bilkul nahi.
+     Attenuation halki rakhi hai taake kaanch roshan aur shaffaf rahe. */
   const glass=new THREE.Mesh(
-    new RoundedBoxGeometry(1.52,2.12,.64,6,.13),
-    new THREE.MeshPhysicalMaterial({color:0x8a4a12,metalness:0,roughness:.06,
-      transmission:.92,thickness:.85,ior:1.5,attenuationColor:new THREE.Color(0x7a3c08),
-      attenuationDistance:.75,clearcoat:1,clearcoatRoughness:.08,envMapIntensity:1.5,
-      specularIntensity:1.2}));
-  glass.position.y=-.55;bottle.add(glass);
-  /* Andar liquid */
+    new RoundedBoxGeometry(1.46,2.02,.60,6,.10),
+    new THREE.MeshPhysicalMaterial({color:0xe8a24a,metalness:0,roughness:.04,
+      transmission:.96,thickness:.22,ior:1.45,attenuationColor:new THREE.Color(0xe08a2e),
+      attenuationDistance:2.6,clearcoat:1,clearcoatRoughness:.06,envMapIntensity:1.35,
+      specularIntensity:1.1,transparent:true,opacity:.96,depthWrite:false}));
+  glass.position.y=-.52;glass.renderOrder=3;bottle.add(glass);
+  /* Andar amber liquid saaf dikhe */
   const liquid=new THREE.Mesh(
-    new RoundedBoxGeometry(1.34,1.86,.47,5,.10),
-    new THREE.MeshPhysicalMaterial({color:0x9a5410,roughness:.15,transmission:.55,
-      thickness:1.2,attenuationColor:new THREE.Color(0x6e3405),attenuationDistance:.5,
-      envMapIntensity:.9}));
-  liquid.position.y=-.62;bottle.add(liquid);
-  /* Heavy glass base */
+    new RoundedBoxGeometry(1.28,1.74,.44,5,.08),
+    new THREE.MeshPhysicalMaterial({color:0xc96f14,roughness:.10,metalness:0,
+      clearcoat:1,clearcoatRoughness:.08,envMapIntensity:1.0}));
+  liquid.position.y=-.49;liquid.renderOrder=1;bottle.add(liquid);
+  /* Liquid ki upar wali satah (fill line) */
+  const liquidTop=new THREE.Mesh(
+    new RoundedBoxGeometry(1.24,.035,.40,2,.015),
+    new THREE.MeshPhysicalMaterial({color:0xe89a34,roughness:.06,metalness:0,
+      clearcoat:1,envMapIntensity:1.2}));
+  liquidTop.position.y=.385;liquidTop.renderOrder=2;bottle.add(liquidTop);
+  /* Heavy clear glass base */
   const base=new THREE.Mesh(
-    new RoundedBoxGeometry(1.44,.30,.58,4,.07),
-    new THREE.MeshPhysicalMaterial({color:0xb98a4e,roughness:.05,transmission:.85,
-      thickness:.5,ior:1.5,clearcoat:1,envMapIntensity:1.6}));
-  base.position.y=-1.48;bottle.add(base);
-  /* Shoulder + neck collar */
-  const gold=new THREE.MeshPhysicalMaterial({color:0xd8ab55,metalness:1,roughness:.22,envMapIntensity:1.7,clearcoat:.6});
-  const collar=new THREE.Mesh(new THREE.CylinderGeometry(.30,.38,.30,40),gold);
-  collar.position.y=.64;bottle.add(collar);
-  const neck=new THREE.Mesh(new THREE.CylinderGeometry(.17,.17,.30,32),gold);
-  neck.position.y=.88;bottle.add(neck);
+    new RoundedBoxGeometry(1.42,.36,.58,4,.06),
+    new THREE.MeshPhysicalMaterial({color:0xf6e3c2,roughness:.04,metalness:0,
+      transmission:.97,thickness:.30,ior:1.45,attenuationColor:new THREE.Color(0xecc488),
+      attenuationDistance:2.8,clearcoat:1,envMapIntensity:1.5,
+      transparent:true,opacity:.98,depthWrite:false}));
+  base.position.y=-1.50;base.renderOrder=3;bottle.add(base);
+  /* Chhota gold neck collar (photo jaisa, bara cone nahi) */
+  const gold=new THREE.MeshPhysicalMaterial({color:0xe0b45e,metalness:1,roughness:.20,envMapIntensity:1.7,clearcoat:.6});
+  const collar=new THREE.Mesh(new THREE.CylinderGeometry(.24,.26,.16,48),gold);
+  collar.position.y=.56;bottle.add(collar);
+  const neck=new THREE.Mesh(new THREE.CylinderGeometry(.15,.15,.24,40),gold);
+  neck.position.y=.72;bottle.add(neck);
   /* Nozzle (cap ke neeche chhupa) */
   const nozzle=new THREE.Group();
-  const nozBody=new THREE.Mesh(new RoundedBoxGeometry(.34,.34,.34,3,.05),gold);
+  const nozBody=new THREE.Mesh(new RoundedBoxGeometry(.30,.32,.30,3,.045),gold);
   nozzle.add(nozBody);
-  const hole=new THREE.Mesh(new THREE.CircleGeometry(.045,20),
+  const hole=new THREE.Mesh(new THREE.CircleGeometry(.042,20),
     new THREE.MeshBasicMaterial({color:0x1a0d05}));
-  hole.position.set(0,.03,.176);nozzle.add(hole);
-  nozzle.position.y=1.16;bottle.add(nozzle);
-  /* Ek hi gold cap */
-  const cap=new THREE.Mesh(new RoundedBoxGeometry(.78,.68,.78,5,.09),
-    new THREE.MeshPhysicalMaterial({color:0xe0b45e,metalness:1,roughness:.16,envMapIntensity:1.9,clearcoat:.8}));
-  cap.position.y=1.30;bottle.add(cap);
-  /* Label front par, canvas texture */
-  const lc=document.createElement('canvas');lc.width=512;lc.height=640;
+  hole.position.set(0,.03,.156);nozzle.add(hole);
+  nozzle.position.y=.98;bottle.add(nozzle);
+  /* Ek hi gol gold cap (chaukor gehra cap nahi) — lathe profile se gol kinare */
+  const capPts=[[0,-.39],[.29,-.39],[.335,-.33],[.34,-.20],[.34,.28],[.315,.375],[.24,.39],[0,.39]]
+    .map(function(pt){return new THREE.Vector2(pt[0],pt[1]);});
+  const cap=new THREE.Mesh(new THREE.LatheGeometry(capPts,72),
+    new THREE.MeshPhysicalMaterial({color:0xe6ba63,metalness:1,roughness:.17,envMapIntensity:1.85,clearcoat:.8}));
+  cap.position.y=1.18;bottle.add(cap);
+  /* Cream label front par, saaf parha jaye */
+  const lc=document.createElement('canvas');lc.width=512;lc.height=584;
   const g=lc.getContext('2d');
-  g.fillStyle='#f6ecd9';g.fillRect(0,0,512,640);
-  g.strokeStyle='#c9a04e';g.lineWidth=5;g.strokeRect(22,22,468,596);
-  g.fillStyle='#6e1a1e';g.textAlign='center';
-  g.font='600 64px Fraunces, Georgia, serif';
-  g.fillText('AL-HAVI',256,235);
+  g.fillStyle='#f8efdc';g.fillRect(0,0,512,584);
+  g.strokeStyle='#c9a04e';g.lineWidth=4;g.strokeRect(20,20,472,544);
+  g.fillStyle='#5d3a12';g.textAlign='center';
+  g.font='600 66px Fraunces, Georgia, serif';
+  g.fillText('AL-HAVI',256,225);
   g.strokeStyle='#c9a04e';g.lineWidth=2;
-  g.beginPath();g.moveTo(150,285);g.lineTo(362,285);g.stroke();
-  g.fillStyle='#8a5a20';g.font='italic 500 46px Fraunces, Georgia, serif';
-  g.fillText('Royal Elegance',256,365);
-  g.fillStyle='#6e1a1e';g.font='600 27px Manrope, sans-serif';
-  g.fillText('P A R F U M S',256,470);
+  g.beginPath();g.moveTo(150,272);g.lineTo(362,272);g.stroke();
+  g.fillStyle='#8a5a20';g.font='italic 500 48px Fraunces, Georgia, serif';
+  g.fillText('Royal Elegance',256,352);
+  g.fillStyle='#5d3a12';g.font='600 27px Manrope, sans-serif';
+  g.fillText('P A R F U M S',256,452);
   const labelTex=new THREE.CanvasTexture(lc);
   labelTex.colorSpace=THREE.SRGBColorSpace;labelTex.anisotropy=8;
-  const label=new THREE.Mesh(new THREE.PlaneGeometry(1.04,1.30),
-    new THREE.MeshStandardMaterial({map:labelTex,roughness:.55,metalness:0}));
-  label.position.set(0,-.55,.328);bottle.add(label);
+  const label=new THREE.Mesh(new THREE.PlaneGeometry(.94,1.07),
+    new THREE.MeshStandardMaterial({map:labelTex,roughness:.5,metalness:0}));
+  label.position.set(0,-.50,.312);label.renderOrder=4;bottle.add(label);
   /* Neeche natural shadow */
   const sc=document.createElement('canvas');sc.width=sc.height=256;
   const sg=sc.getContext('2d');
   const grad=sg.createRadialGradient(128,128,8,128,128,126);
-  grad.addColorStop(0,'rgba(60,25,8,.5)');grad.addColorStop(1,'rgba(60,25,8,0)');
+  grad.addColorStop(0,'rgba(60,25,8,.42)');grad.addColorStop(1,'rgba(60,25,8,0)');
   sg.fillStyle=grad;sg.fillRect(0,0,256,256);
   const shadow=new THREE.Mesh(new THREE.PlaneGeometry(2.6,1.0),
     new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(sc),transparent:true,depthWrite:false}));
-  shadow.rotation.x=-Math.PI/2;shadow.position.y=-1.66;bottle.add(shadow);
+  shadow.rotation.x=-Math.PI/2;shadow.position.y=-1.70;bottle.add(shadow);
 
   function resize(){
     const w=innerWidth,h=innerHeight;
@@ -1616,19 +1640,24 @@ try{
       bottle.position.y=Math.sin(Math.min(t,3.4)*1.8)*.045;
       /* 2.5-3.4 ek cap uth kar side */
       const ct=ease(clamp01((t-2.5)/.9));
-      cap.position.set(ct*1.55,1.30+ct*.55,0);
+      cap.position.set(ct*1.45,1.18+ct*.50,0);
       cap.rotation.z=-ct*.38;cap.rotation.y=ct*.5;
       /* 3.55 nozzle press */
       const pt=clamp01((t-3.55)/.16);
-      nozzle.position.y=1.16-Math.sin(pt*Math.PI)*.07;
+      nozzle.position.y=.98-Math.sin(pt*Math.PI)*.07;
       renderer.render(scene,camera);
       /* nozzle hole ki screen position spray ke liye */
       hole.getWorldPosition(v);v.project(camera);
       window.__nozzlePos={x:(v.x*.5+.5)*innerWidth,y:(-v.y*.5+.5)*innerHeight};
     }
   };
+  renderer.compile(scene,camera);
   window.__intro3D.setTime(0);
-}catch(e){ window.__intro3D=null; }
+  if(window.__introBegin3D)window.__introBegin3D();
+}catch(e){
+  window.__intro3D=null;
+  if(window.__introBeginPhoto)window.__introBeginPhoto();
+}
 </script>
 </body>
 </html>
