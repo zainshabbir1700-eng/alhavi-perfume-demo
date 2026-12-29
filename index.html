@@ -194,7 +194,7 @@ section{position:relative;scroll-margin-top:118px}
 .notes-block p{margin-top:12px;color:rgba(43,20,22,.6);font-size:14px}
 .notes-right{text-align:right}
 .notes-right .nb-head{flex-direction:row-reverse}
-.comp-center{position:relative;width:min(56vh,520px);aspect-ratio:1;display:grid;place-items:center}
+.comp-center{position:relative;width:min(56vh,520px,100%);aspect-ratio:1;display:grid;place-items:center}
 .comp-ring{position:absolute;inset:0;animation:spin 46s linear infinite}
 .comp-bottle{width:52%;z-index:3;filter:drop-shadow(0 26px 26px rgba(43,20,22,.28))}
 .comp-bottle .bottle-art{width:100%}
@@ -297,8 +297,8 @@ section{position:relative;scroll-margin-top:118px}
 .story-text{max-width:min(1060px,calc(100% - 250px))}
 .stats{padding-right:250px}
 #storyDock{position:absolute;right:34px;top:118px;width:205px;aspect-ratio:.64}
-#yoursDock{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);width:168px;aspect-ratio:.64}
-#wornDock{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);width:150px;aspect-ratio:.64;z-index:2}
+#yoursDock{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:168px;aspect-ratio:.64}
+#wornDock{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:150px;aspect-ratio:.64;z-index:2}
 .worn-card.has-dock .worn-face>.bottle-art{opacity:0}
 .worn-face>.bottle-art{transition:opacity .4s ease}
 body.travel-failed .worn-card.has-dock .worn-face>.bottle-art{opacity:1}
@@ -1491,27 +1491,32 @@ if(window.gsap&&window.ScrollTrigger){
       var node=document.getElementById(cfg.id);
       if(!node)return null;
       var c=docCentre(node);
-      var k={id:cfg.id,x:c.x,w:c.w*(cfg.grow||1),rot:cfg.rot};
-      if(cfg.id==="homeDock"){k.scroll=0;k.y=c.y;}
-      else if(cfg.tunnel==="start"){k.scroll=tTop;k.y=vh/2;k.x=window.innerWidth/2;}
-      else if(cfg.tunnel==="end"){k.scroll=tTop+tunnel.offsetHeight-vh;k.y=vh/2;k.x=window.innerWidth/2;}
-      else if(cfg.id==="contactDock"){k.scroll=maxScroll;k.y=c.y-maxScroll;}
-      else{k.scroll=c.y-vh*0.5;k.y=vh*0.5;}
+      var k={id:cfg.id,grow:cfg.grow||1,rot:cfg.rot};
+      if(cfg.id==="homeDock")k.scroll=0;
+      else if(cfg.tunnel==="start")k.scroll=tTop;
+      else if(cfg.tunnel==="end")k.scroll=tTop+tunnel.offsetHeight-vh;
+      else if(cfg.id==="contactDock")k.scroll=maxScroll;
+      else k.scroll=c.y-vh*0.5;
       return k;
     }).filter(Boolean);
     for(var i=1;i<keys.length;i++){
       if(keys[i].scroll<=keys[i-1].scroll+30)keys[i].scroll=keys[i-1].scroll+30;
     }
   }
+  /* Bottle hamesha dock/frame ke asal current centre par baithegi.
+     Is liye settle zone mein bottle frame ke saath scroll karti hai aur
+     cap sameet poori bottle frame ke andar rehti hai; viewport centre
+     par zabardasti rakhne se Worn card mein cap frame se bahar nikalta tha. */
+  function livePose(k){
+    var node=document.getElementById(k.id);
+    if(!node)return{x:window.innerWidth/2,y:window.innerHeight/2,w:150,rot:k.rot};
+    var r=node.getBoundingClientRect();
+    return{x:r.left+r.width/2,y:r.top+r.height/2,w:r.width*k.grow,rot:k.rot};
+  }
   function smooth(t){return t*t*(3-2*t)}
   function render(){
     if(!keys.length)measure();
-    var y=window.scrollY||0,vw=window.innerWidth;
-    /* yours card horizontal drag se hile to dock x live lo, screen ke andar rakho */
-    ["yoursDock","wornDock"].forEach(function(did){
-      var dn=document.getElementById(did);
-      if(dn){var dr=dn.getBoundingClientRect();if(dr.width)keys.forEach(function(k){if(k.id===did)k.x=Math.max(64,Math.min(vw-64,dr.left+dr.width/2));});}
-    });
+    var y=window.scrollY||0;
     var a=keys[0],b=keys[keys.length-1],t=0;
     if(y<=keys[0].scroll){a=b=keys[0];}
     else if(y>=keys[keys.length-1].scroll){a=b=keys[keys.length-1];}
@@ -1527,16 +1532,16 @@ if(window.gsap&&window.ScrollTrigger){
         }
       }
     }
+    var pa=livePose(a),pb=livePose(b);
     var arc=reduced?0:Math.sin(Math.PI*t); /* t=0 ya 1 (dock par) arc=0: koi float/tilt nahi */
-    var x=a.x+(b.x-a.x)*t+arc*Math.sign(b.x-a.x||1)*26;
-    var yy=a.y+(b.y-a.y)*t-arc*20;
-    var w=a.w+(b.w-a.w)*t;
-    var rot=a.rot+(b.rot-a.rot)*t+arc*5;
+    var x=pa.x+(pb.x-pa.x)*t+arc*Math.sign(pb.x-pa.x||1)*26;
+    var yy=pa.y+(pb.y-pa.y)*t-arc*20;
+    var w=pa.w+(pb.w-pa.w)*t;
+    var rot=pa.rot+(pb.rot-pa.rot)*t+arc*5;
     if(!reduced){
       lean+=(leanTarget-lean)*0.08;leanTarget*=0.90;
       yy+=arc*Math.sin(performance.now()/900)*3.5; /* float sirf safar mein, frame mein exact fit */
     }
-    x=Math.max(w*0.32,Math.min(vw-w*0.32,x));
     el.style.transform="translate(-50%,-50%) translate("+x.toFixed(1)+"px,"+yy.toFixed(1)+"px) rotate("+(rot+lean*arc).toFixed(2)+"deg) skewX("+(-lean*arc*0.35).toFixed(2)+"deg) scale("+(w/260).toFixed(4)+")";
   }
   measure();render();
