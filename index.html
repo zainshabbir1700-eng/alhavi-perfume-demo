@@ -23,7 +23,7 @@ a{color:inherit;text-decoration:none}
 #preloader{position:fixed;inset:0;z-index:200;background:#eee4da;overflow:hidden;transition:opacity .9s ease,visibility .9s;cursor:pointer}
 #preloader.done{opacity:0;visibility:hidden;pointer-events:none}
 #introCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:4;pointer-events:none}
-#introStage{position:absolute;inset:0;z-index:2;perspective:1200px;pointer-events:none}
+#introStage{position:absolute;inset:0;z-index:2;pointer-events:none}
 #introBottle{position:absolute;left:50%;top:50%;width:min(76vw,calc(56vh*.5625),340px);aspect-ratio:1152/2048;transform:translate(-50%,-50%);will-change:transform}
 .intro-frame{position:absolute;inset:0;overflow:hidden;border-radius:999px 999px 28px 28px;border:1px solid rgba(201,160,78,.45);background:#f3e7d7;box-shadow:0 34px 60px rgba(90,35,10,.30),0 10px 22px rgba(90,35,10,.18)}
 .intro-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;user-select:none;-webkit-user-drag:none;will-change:opacity,transform}
@@ -401,8 +401,8 @@ body.travel-failed .p-bottle .bottle-art,body.travel-failed .tunnel-bottle .bott
   <div id="introStage" aria-hidden="true">
     <div id="introBottle">
       <div class="intro-frame">
-        <img id="introCapOn" src="bottles/royal-elegance-intro.jpg" alt="" fetchpriority="high">
-        <img id="introCapOff" src="bottles/royal-elegance-intro-capoff.jpg" alt="" fetchpriority="high">
+        <img id="introCapOn" src="bottles/royal-elegance-intro.jpg?v=3" alt="" fetchpriority="high">
+        <img id="introCapOff" src="bottles/royal-elegance-intro-capoff.jpg?v=3" alt="" fetchpriority="high">
       </div>
     </div>
   </div>
@@ -869,20 +869,19 @@ var pre=$("#preloader");
   function easeInOut(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
   function easeOut(t){return 1-Math.pow(1-t,3)}
 
-  /* Timeline: 0.2-2.0 photo halka turn/scale, 2.2-3.0 cap-off photo crossfade
-     (ek hi cap, phir nozzle), 3.15 press dip, 3.3 spray, 4.6 reveal. */
+  /* Timeline: 0.2-2.2 photo seedhi, sirf halka zoom-in aur upar-neeche float,
+     2.2-3.0 cap-off photo crossfade (ek hi cap, phir nozzle),
+     3.15 press dip, 3.3 spray, 4.6 reveal. Rotate bilkul nahi. */
   function tick(now){
     if(phase==="done")return;
     raf=requestAnimationFrame(tick);
     var t=(now-t0)/1000+tSkip;
 
-    var turn=easeInOut(clamp01((t-.2)/1.8));
-    var sway=Math.sin(turn*Math.PI*2)*10;
-    var bob=Math.sin(Math.min(t,2.4)*2.0)*5*(1-turn*.7);
+    var bob=Math.sin(Math.min(t,3.0)*2.0)*5;
     var scale=.985+.03*easeInOut(clamp01((t-.2)/2.0));
     var pressT=clamp01((t-3.15)/.18);
     var pressY=Math.sin(pressT*Math.PI)*3;
-    bottle.style.transform="translate(-50%,calc(-50% + "+(bob+pressY).toFixed(2)+"px)) rotateY("+sway.toFixed(2)+"deg) scale("+scale.toFixed(4)+")";
+    bottle.style.transform="translate(-50%,calc(-50% + "+(bob+pressY).toFixed(2)+"px)) scale("+scale.toFixed(4)+")";
 
     var capT=easeInOut(clamp01((t-2.2)/.8));
     capOn.style.opacity=(1-capT).toFixed(3);
