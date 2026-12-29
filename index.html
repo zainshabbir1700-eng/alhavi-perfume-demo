@@ -1,0 +1,1392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AL-HAVI Parfums — Unleash Your Signature Scent</title>
+<meta name="description" content="AL-HAVI premium long-lasting perfumes for men & women. Cash on Delivery + Free Delivery all over Pakistan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,400;1,9..144,600;1,9..144,900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#eee4da;--cream2:#f4ece2;--ink:#2b1416;--oxblood:#6e1a1e;--accent:#b3261e;--gold:#c9a04e;--seal:#5a1418;--tint:#eee4da;--serif:'Fraunces',serif;--sans:'Manrope',sans-serif}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
+body{background:var(--tint);color:var(--ink);font-family:var(--sans);transition:background .8s ease}
+::selection{background:var(--oxblood);color:var(--cream)}
+button{font-family:var(--sans);cursor:pointer;background:none;border:none;color:inherit}
+a{color:inherit;text-decoration:none}
+.caps{font-size:11px;letter-spacing:.28em;text-transform:uppercase;font-weight:700}
+.italic-accent{font-family:var(--serif);font-style:italic;color:var(--accent);font-weight:600}
+/* Preloader — asal 3D bottle (three.js): gol ghoome, cap khule, nozzle press, spray, reveal */
+#preloader{position:fixed;inset:0;z-index:200;background:#eee4da;overflow:hidden;transition:opacity .9s ease,visibility .9s;cursor:pointer}
+#preloader.done{opacity:0;visibility:hidden;pointer-events:none}
+#introCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:2}
+#mistVeil{position:absolute;inset:0;z-index:5;pointer-events:none;opacity:0;transition:opacity 1s ease;background:radial-gradient(ellipse at 50% 42%,rgba(246,238,228,.97) 0%,rgba(238,228,218,.98) 55%,#eee4da 100%)}
+#mistVeil.on{opacity:1}
+#preloader .pl-logo{position:absolute;top:26px;left:50%;transform:translateX(-50%);z-index:6;text-align:center;color:var(--oxblood);line-height:1;pointer-events:none;transition:opacity .6s ease}
+#preloader .pl-logo svg{display:block;margin:0 auto 5px}
+#preloader .pl-logo .pl-name{font-family:var(--serif);font-size:21px;letter-spacing:.34em;text-indent:.34em;font-weight:600}
+#preloader .pl-logo .pl-sub{font-family:var(--serif);font-style:italic;color:var(--accent);font-size:14px;margin-top:3px}
+.pl-tag{position:absolute;bottom:78px;left:50%;transform:translateX(-50%);z-index:6;font-family:var(--serif);font-style:italic;font-size:17px;color:rgba(110,26,30,.8);white-space:nowrap;pointer-events:none;transition:opacity .6s ease}
+#preloader.revealing .pl-logo,#preloader.revealing .pl-tag,#preloader.revealing #skipBtn{opacity:0}
+#skipBtn{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:7;border:1px solid rgba(110,26,30,.5);color:var(--oxblood);border-radius:999px;padding:9px 24px;letter-spacing:.25em;text-indent:.25em;font-size:10px;font-weight:800;text-transform:uppercase;transition:.3s;background:rgba(238,228,218,.6)}
+#skipBtn:hover{background:var(--oxblood);color:var(--cream)}
+@media (max-width:680px){#preloader .pl-logo{top:20px}.pl-tag{font-size:15px;bottom:72px}}
+/* Header */
+header{position:fixed;top:0;left:0;right:0;z-index:90;display:flex;align-items:flex-start;justify-content:space-between;padding:18px 26px;pointer-events:none}
+header>*{pointer-events:auto}
+.lang-pill{display:flex;align-items:center;border:1px solid rgba(110,26,30,.45);border-radius:999px;padding:3px;background:rgba(238,228,218,.55);backdrop-filter:blur(6px)}
+.lang-pill span{font-size:11px;font-weight:800;letter-spacing:.12em;padding:7px 13px;border-radius:999px;color:var(--oxblood)}
+.lang-pill span.on{background:var(--oxblood);color:var(--cream)}
+.logo{text-align:center;color:var(--oxblood);line-height:1}
+.logo svg{display:block;margin:0 auto 4px}
+.logo .logo-name{font-family:var(--serif);font-size:24px;letter-spacing:.34em;text-indent:.34em;font-weight:600}
+.logo .logo-sub{font-family:var(--serif);font-style:italic;font-size:14px;color:var(--accent);margin-top:2px}
+.head-right{display:flex;align-items:center;gap:12px}
+.menu-pill{border:1px solid rgba(110,26,30,.5);border-radius:999px;padding:12px 26px;letter-spacing:.3em;text-indent:.3em;font-size:11px;font-weight:800;color:var(--oxblood);background:rgba(238,228,218,.55);backdrop-filter:blur(6px);transition:.3s}
+.menu-pill:hover{background:var(--oxblood);color:var(--cream)}
+.bag-btn{position:relative;width:48px;height:48px;border-radius:50%;background:var(--oxblood);color:var(--cream);display:grid;place-items:center;transition:.3s;flex:0 0 48px}
+.bag-btn:hover{background:var(--accent)}
+.bag-count{position:absolute;top:-4px;right:-4px;background:var(--ink);color:#fff;font-size:10px;font-weight:800;min-width:19px;height:19px;border-radius:999px;display:grid;place-items:center;padding:0 5px}
+#menuOverlay{position:fixed;inset:0;z-index:120;background:var(--oxblood);color:var(--cream);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;opacity:0;visibility:hidden;transition:.5s}
+#menuOverlay.open{opacity:1;visibility:visible}
+#menuOverlay a{font-family:var(--serif);font-size:clamp(32px,6.5vw,56px);font-weight:600;line-height:1.3;transition:.3s}
+#menuOverlay a:hover{font-style:italic;color:var(--gold)}
+#menuClose{position:absolute;top:24px;right:30px;color:var(--cream);font-size:13px;letter-spacing:.3em;font-weight:800}
+/* Home */
+#home{position:relative;min-height:100svh;overflow:hidden}
+.home-left{position:absolute;left:34px;top:23%;z-index:5;max-width:340px}
+.home-left h1{font-family:var(--serif);font-weight:600;font-size:clamp(25px,2.6vw,38px);line-height:1.18;color:var(--oxblood);margin-top:16px}
+.home-counter{display:inline-flex;align-items:center;gap:10px;margin-top:24px;padding:8px 16px;border:1px solid rgba(110,26,30,.35);border-radius:999px;color:var(--oxblood);font-size:12px;font-weight:800;letter-spacing:.28em;background:rgba(238,228,218,.55)}
+.home-counter b{color:var(--accent);font-weight:800}
+.home-right{position:absolute;right:34px;top:23%;z-index:5;text-align:right;color:var(--oxblood)}
+.home-right p{margin-top:12px;font-size:14px;color:rgba(43,20,22,.65)}
+#sealWrap{position:absolute;left:50%;bottom:-36vh;transform:translateX(-50%);width:min(122vh,130vw);aspect-ratio:1;z-index:1;pointer-events:none}
+#sealWrap svg{width:100%;height:100%;display:block}
+#sealShape{fill:var(--seal);transition:fill .8s ease}
+.spin-slow{transform-origin:50% 50%;animation:spin 70s linear infinite}
+.spin-rev{transform-origin:50% 50%;animation:spinRev 90s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes spinRev{to{transform:rotate(-360deg)}}
+#carousel{position:absolute;inset:0;z-index:10;touch-action:pan-y;cursor:grab}
+#carousel:active{cursor:grabbing}
+.bottle-item{position:absolute;left:50%;top:43%;width:min(31vh,245px);will-change:transform,opacity;filter:drop-shadow(0 24px 24px rgba(43,20,22,.22));padding:0}
+.bottle-item svg{width:100%;height:auto;display:block;pointer-events:none}
+.home-info{position:absolute;left:50%;bottom:4vh;transform:translateX(-50%);z-index:20;text-align:center;color:var(--cream);width:min(94vw,760px);pointer-events:none}
+.home-info .p-no{font-size:12px;letter-spacing:.3em;color:var(--gold);font-weight:700}
+.home-info h2{font-family:var(--serif);font-style:italic;font-weight:900;font-size:clamp(40px,7vw,84px);line-height:1.02;text-shadow:0 4px 30px rgba(0,0,0,.25)}
+.home-info .p-notes{letter-spacing:.34em;text-indent:.34em;font-size:12px;font-weight:700;margin-top:8px;color:rgba(238,228,218,.92)}
+.home-nav{display:flex;align-items:center;justify-content:center;gap:26px;margin-top:18px;pointer-events:auto}
+.arrow-btn{width:52px;height:52px;border-radius:50%;border:1px solid rgba(238,228,218,.55);color:var(--cream);font-size:19px;display:grid;place-items:center;transition:.3s;background:rgba(43,20,22,.12)}
+.arrow-btn:hover{background:var(--cream);color:var(--oxblood)}
+.scroll-hint{letter-spacing:.32em;text-indent:.32em;font-size:11px;font-weight:800}
+/* common */
+section{position:relative}
+.wrap{max-width:1440px;margin:0 auto;padding:0 34px}
+.giant{font-weight:800;letter-spacing:-.02em;line-height:.92;text-transform:uppercase}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .9s ease,transform .9s ease}
+.reveal.in{opacity:1;transform:none}
+/* Product */
+#product{min-height:100svh;overflow:hidden;background:linear-gradient(160deg,#f0e2cf 0%,#e9d7bd 55%,#e2cda9 100%);padding:135px 0 60px}
+.leaf-shadow{position:absolute;border-radius:50%;filter:blur(38px);background:rgba(146,110,72,.38);pointer-events:none;animation:sway 9s ease-in-out infinite alternate}
+@keyframes sway{from{transform:translate(0,0) rotate(0deg)}to{transform:translate(34px,16px) rotate(7deg)}}
+.product-grid{position:relative;display:grid;grid-template-columns:1.12fr .85fr .6fr;gap:16px;align-items:center;z-index:2}
+.p-title-no{color:var(--oxblood);margin-bottom:4px}
+.p-title1{font-size:clamp(60px,9vw,142px);color:var(--oxblood)}
+.p-title2{font-family:var(--serif);font-style:italic;font-weight:900;font-size:clamp(54px,8vw,124px);line-height:.95;color:var(--accent);text-align:right;margin-right:4%}
+.p-rule{display:flex;align-items:center;gap:16px;margin:24px 0 14px;color:var(--oxblood)}
+.p-rule::before{content:"";width:52px;height:1px;background:var(--oxblood)}
+.p-tag{font-family:var(--serif);font-style:italic;font-size:clamp(24px,2.6vw,38px);font-weight:600}
+.p-desc{margin-top:12px;color:rgba(43,20,22,.68);font-size:16px;line-height:1.65;max-width:460px}
+.p-composed{margin-top:28px;display:flex;gap:20px;align-items:center}
+.seal-badge{width:82px;height:82px;flex:0 0 82px;border:1px dashed rgba(110,26,30,.55);border-radius:50%;display:grid;place-items:center;text-align:center;color:var(--oxblood)}
+.seal-badge b{font-family:var(--serif);font-size:22px;display:block;line-height:1}
+.seal-badge small{font-size:8px;letter-spacing:.22em}
+.p-composed .where{font-family:var(--serif);font-size:29px;margin-top:4px}
+.p-notes-list{margin-top:8px;color:rgba(43,20,22,.7);font-size:15px}
+.p-notes-list b{color:var(--gold);font-weight:400;padding:0 6px}
+.buy-row{margin-top:32px;display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+.price{font-family:var(--serif);font-size:34px;font-weight:600;color:var(--oxblood)}
+.price small{display:block;font-family:var(--sans);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:rgba(43,20,22,.55)}
+.size-btns{display:flex;border:1px solid rgba(110,26,30,.5);border-radius:999px;overflow:hidden}
+.size-btns button{padding:11px 20px;font-weight:800;font-size:13px;color:var(--oxblood)}
+.size-btns button.on{background:var(--oxblood);color:var(--cream)}
+.add-bag{background:var(--oxblood);color:var(--cream);border-radius:999px;padding:15px 36px;letter-spacing:.22em;font-size:12px;font-weight:800;text-transform:uppercase;transition:.3s}
+.add-bag:hover{background:var(--accent);transform:translateY(-2px)}
+.cod-line{margin-top:14px;font-size:13px;color:rgba(43,20,22,.65)}
+.cod-line b{color:var(--oxblood)}
+.p-stage{position:relative;text-align:center;z-index:3}
+.p-bottle{width:min(42vh,350px);margin:0 auto;filter:drop-shadow(0 30px 30px rgba(43,20,22,.28));animation:floaty 5s ease-in-out infinite}
+.p-bottle svg{width:100%;height:auto;display:block}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-13px)}}
+.plinth{width:min(46vh,390px);height:62px;margin:-24px auto 0;background:linear-gradient(180deg,#e8dcc6,#cdb894);border-radius:50%/100%;box-shadow:0 26px 40px rgba(43,20,22,.25)}
+.leaf{position:absolute;color:#8a4b22;opacity:.8;pointer-events:none;z-index:2;line-height:1}
+.polaroid-lane{position:relative;height:560px;z-index:1}
+.polaroid{position:absolute;width:188px;background:#fdfaf4;padding:10px 10px 14px;box-shadow:0 22px 44px rgba(43,20,22,.22)}
+.polaroid .ph{height:205px;display:grid;place-items:center;overflow:hidden}
+.polaroid .ph svg{width:92px}
+.polaroid figcaption{margin-top:10px;font-size:10px;letter-spacing:.14em;color:rgba(43,20,22,.55);display:flex;justify-content:space-between;align-items:flex-end}
+.polaroid figcaption b{font-family:var(--serif);font-style:italic;font-size:16px;color:var(--ink);display:block;letter-spacing:0}
+.product-foot{display:flex;justify-content:space-between;margin-top:40px;color:var(--oxblood);position:relative;z-index:2}
+/* Story */
+#story{padding:125px 0 0;background:var(--cream2);overflow:hidden}
+.story-text{font-family:var(--serif);font-size:clamp(29px,4.3vw,60px);font-weight:600;line-height:1.3;max-width:1060px}
+.story-text .w{display:inline-block;opacity:0;transform:rotateX(80deg) translateY(18px);transform-origin:bottom;transition:.7s ease}
+.story-text.in .w{opacity:1;transform:none}
+.stats{display:flex;flex-wrap:wrap;gap:46px;margin-top:62px}
+.stat b{font-family:var(--serif);font-size:clamp(42px,5vw,68px);color:var(--oxblood);font-weight:900}
+.stat span{display:block;letter-spacing:.24em;font-size:11px;text-transform:uppercase;font-weight:700;color:rgba(43,20,22,.6);margin-top:4px}
+.marquee{overflow:hidden;white-space:nowrap;padding:24px 0;border-top:1px solid rgba(110,26,30,.25);border-bottom:1px solid rgba(110,26,30,.25);margin-top:78px}
+.marquee-track{display:inline-block;animation:marq 28s linear infinite;font-family:var(--serif);font-style:italic;font-size:clamp(20px,2.6vw,34px);color:var(--oxblood)}
+.marquee-track b{color:var(--gold);font-style:normal;padding:0 18px}
+@keyframes marq{to{transform:translateX(-50%)}}
+/* Other */
+#other{padding:105px 0 20px;background:var(--cream);overflow:hidden}
+.other-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.other-title{font-size:clamp(52px,9.5vw,142px);color:var(--ink)}
+.other-title em{font-family:var(--serif);font-style:italic;font-weight:900;text-transform:none;color:var(--accent)}
+.view-all{letter-spacing:.24em;font-size:12px;font-weight:800;border-bottom:1px solid var(--ink);padding-bottom:8px;margin-bottom:20px}
+.arc-track{display:flex;gap:26px;overflow-x:auto;padding:54px 34px 26px;scroll-snap-type:x proximity;scrollbar-width:none;cursor:grab}
+.arc-track::-webkit-scrollbar{display:none}
+.arc-card{flex:0 0 298px;scroll-snap-align:center;text-align:left;padding:0}
+.arc-card .card-face{height:398px;background:linear-gradient(165deg,#e7d8c6,#dcc7ab);position:relative;display:grid;place-items:center;transform:rotate(-1.2deg);transition:.45s}
+.arc-card:nth-child(even) .card-face{transform:rotate(1.4deg) translateY(16px)}
+.arc-card:hover .card-face{transform:rotate(0) translateY(-8px)}
+.arc-card .card-face>svg{width:168px;filter:drop-shadow(0 18px 18px rgba(43,20,22,.25))}
+.arc-card .c-no{position:absolute;top:16px;left:18px;font-size:12px;letter-spacing:.2em;font-weight:700;color:var(--oxblood)}
+.arc-card .c-dot{position:absolute;top:18px;right:18px;width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.arc-card h3{font-family:var(--serif);font-size:27px;font-weight:600;margin-top:18px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.arc-card h3 small{font-family:var(--sans);font-size:12px;color:rgba(43,20,22,.6);white-space:nowrap}
+.arc-card p{color:rgba(43,20,22,.6);font-size:13px;letter-spacing:.08em;margin-top:3px}
+.arc-card.yours .card-face{background:transparent;border:1.5px dashed rgba(110,26,30,.55)}
+.arc-card.yours .yours-label{position:absolute;bottom:18px;left:0;right:0;text-align:center;letter-spacing:.4em;text-indent:.4em;font-size:11px;font-weight:800;color:var(--accent)}
+.diag-marquee{transform:rotate(-2.2deg) scale(1.03);margin:22px 0 54px}
+</style>
+<style>
+/* Tunnel */
+#tunnelWrap{height:230vh;background:var(--cream2)}
+.tunnel-sticky{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;place-items:center}
+.rings{position:absolute;inset:-20%;background:repeating-radial-gradient(circle at 50% 50%,transparent 0 74px,rgba(110,26,30,.13) 74px 75px)}
+.tunnel-bottle{position:relative;z-index:5;width:min(36vh,300px);filter:drop-shadow(0 30px 30px rgba(43,20,22,.3))}
+.tunnel-bottle svg{width:100%;height:auto;display:block}
+.t-word{position:absolute;z-index:2;font-weight:800;text-transform:uppercase;color:var(--oxblood);letter-spacing:-.01em;white-space:nowrap;will-change:transform,opacity}
+.t-word.ink{color:var(--ink)} .t-word.it{font-family:var(--serif);font-style:italic;text-transform:none;color:var(--accent)}
+.tunnel-foot{position:absolute;left:34px;right:34px;bottom:34px;display:flex;justify-content:space-between;align-items:flex-end;z-index:6;color:var(--oxblood)}
+.tunnel-count{font-family:var(--serif);font-size:34px}
+.tunnel-count small{font-size:15px;color:rgba(43,20,22,.55)}
+/* Composition */
+#composition{padding:120px 0 90px;background:var(--cream);overflow:hidden}
+.comp-grid{display:grid;grid-template-columns:1fr auto 1fr;gap:24px;align-items:center;margin-top:20px}
+.comp-title{font-size:clamp(34px,4.2vw,62px)}
+.comp-title em{display:block;font-family:var(--serif);font-style:italic;font-weight:900;text-transform:none;color:var(--accent);font-size:clamp(36px,4.6vw,68px)}
+.notes-block{margin-top:56px}
+.notes-block .nb-head{display:flex;align-items:center;gap:14px;color:var(--oxblood);border-bottom:1px solid rgba(110,26,30,.35);padding-bottom:14px}
+.notes-block .nb-head b{font-family:var(--serif);font-size:20px}
+.notes-block ul{list-style:none;margin-top:20px}
+.notes-block li{font-family:var(--serif);font-style:italic;font-size:clamp(30px,3.4vw,48px);font-weight:600;line-height:1.22}
+.notes-block p{margin-top:12px;color:rgba(43,20,22,.6);font-size:14px}
+.notes-right{text-align:right}
+.notes-right .nb-head{flex-direction:row-reverse}
+.comp-center{position:relative;width:min(56vh,520px);aspect-ratio:1;display:grid;place-items:center}
+.comp-ring{position:absolute;inset:0;animation:spin 46s linear infinite}
+.comp-bottle{width:52%;z-index:3;filter:drop-shadow(0 26px 26px rgba(43,20,22,.28))}
+.comp-bottle svg{width:100%;height:auto;display:block}
+.comp-progress{max-width:560px;margin:54px auto 0}
+.comp-progress .cp-labels{display:flex;justify-content:space-between;letter-spacing:.3em;font-size:11px;font-weight:800;color:var(--oxblood)}
+.comp-progress .cp-labels button{letter-spacing:.3em;font-size:11px;font-weight:800;color:rgba(43,20,22,.45);padding:6px 2px}
+.comp-progress .cp-labels button.on{color:var(--oxblood)}
+.cp-bar{height:2px;background:rgba(110,26,30,.22);margin-top:10px;position:relative}
+.cp-fill{position:absolute;left:0;top:0;bottom:0;background:var(--oxblood);transition:width .6s ease}
+/* Worn */
+#worn{padding:105px 0 20px;background:var(--cream2);overflow:hidden}
+.worn-head{display:flex;align-items:flex-end;justify-content:space-between;gap:22px;flex-wrap:wrap}
+.worn-title{font-size:clamp(52px,9.5vw,142px)}
+.worn-title em{font-family:var(--serif);font-style:italic;font-weight:900;text-transform:none;color:var(--accent)}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.filters button{border:1px solid rgba(110,26,30,.5);border-radius:999px;padding:11px 24px;letter-spacing:.22em;font-size:11px;font-weight:800;color:var(--oxblood);transition:.3s}
+.filters button.on{background:var(--oxblood);color:var(--cream)}
+.worn-card{flex:0 0 330px;scroll-snap-align:center}
+.worn-face{height:450px;position:relative;overflow:hidden;display:grid;place-items:center;transform:perspective(900px) rotateY(-7deg);transition:.5s}
+.worn-card:nth-child(even) .worn-face{transform:perspective(900px) rotateY(6deg) translateY(18px)}
+.worn-card:hover .worn-face{transform:none}
+.worn-face>svg{width:150px;filter:drop-shadow(0 20px 20px rgba(0,0,0,.35))}
+.worn-cap{position:absolute;left:20px;bottom:18px;color:#f6ead8;text-align:left}
+.worn-cap small{letter-spacing:.3em;font-size:10px;font-weight:800;color:var(--gold)}
+.worn-cap b{display:block;font-family:var(--serif);font-style:italic;font-size:24px;font-weight:600}
+/* Reviews / FAQ */
+#reviews{padding:115px 0;background:var(--cream)}
+.sec-kicker{color:var(--oxblood)}
+.sec-title{font-family:var(--serif);font-size:clamp(38px,5.4vw,72px);font-weight:600;line-height:1.08;margin-top:14px}
+.review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:54px}
+.review{background:var(--cream2);border:1px solid rgba(110,26,30,.18);padding:34px 30px}
+.review .stars{color:var(--gold);letter-spacing:4px;font-size:17px}
+.review p{font-family:var(--serif);font-size:21px;line-height:1.5;margin-top:16px}
+.review footer{margin-top:22px;font-size:13px;color:rgba(43,20,22,.65)}
+.review footer b{color:var(--oxblood);font-size:15px}
+.faq{max-width:860px;margin:70px auto 0}
+.faq-item{border-top:1px solid rgba(110,26,30,.3)}
+.faq-item:last-child{border-bottom:1px solid rgba(110,26,30,.3)}
+.faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:18px;text-align:left;padding:22px 4px;font-family:var(--serif);font-size:21px;font-weight:600}
+.faq-q span{color:var(--accent);font-size:26px;transition:.3s}
+.faq-item.open .faq-q span{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .45s ease}
+.faq-a p{padding:0 4px 24px;color:rgba(43,20,22,.7);line-height:1.7}
+/* Contact / footer */
+#contact{padding:125px 0 0;background:var(--oxblood);color:var(--cream);overflow:hidden;text-align:center}
+#contact .caps{color:var(--gold)}
+#contact h2{font-family:var(--serif);font-size:clamp(40px,6.4vw,88px);font-weight:600;line-height:1.08;margin-top:18px}
+#contact h2 em{font-style:italic;color:var(--gold)}
+.contact-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:42px}
+.btn-cream{background:var(--cream);color:var(--oxblood);border-radius:999px;padding:16px 38px;letter-spacing:.2em;font-size:12px;font-weight:800;text-transform:uppercase;transition:.3s}
+.btn-cream:hover{background:var(--gold);color:var(--ink)}
+.btn-outline{border:1px solid rgba(238,228,218,.6);color:var(--cream);border-radius:999px;padding:16px 38px;letter-spacing:.2em;font-size:12px;font-weight:800;text-transform:uppercase;transition:.3s}
+.btn-outline:hover{background:rgba(238,228,218,.14)}
+.giant-wordmark{font-family:var(--serif);font-weight:900;font-size:clamp(64px,15.5vw,238px);letter-spacing:.06em;line-height:.95;margin-top:80px;color:rgba(238,228,218,.16);white-space:nowrap}
+.footer-bar{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:26px 34px;border-top:1px solid rgba(238,228,218,.22);font-size:12px;letter-spacing:.14em;color:rgba(238,228,218,.75);text-align:left}
+/* Cart drawer */
+#cartScrim{position:fixed;inset:0;background:rgba(43,20,22,.45);z-index:130;opacity:0;visibility:hidden;transition:.4s}
+#cartScrim.open{opacity:1;visibility:visible}
+#cartDrawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,94vw);background:var(--cream2);z-index:140;transform:translateX(105%);transition:transform .5s cubic-bezier(.7,0,.2,1);display:flex;flex-direction:column;box-shadow:-24px 0 60px rgba(43,20,22,.3)}
+#cartDrawer.open{transform:none}
+.cart-head{display:flex;justify-content:space-between;align-items:center;padding:24px 26px;border-bottom:1px solid rgba(110,26,30,.25)}
+.cart-head h3{font-family:var(--serif);font-size:28px;color:var(--oxblood)}
+#cartClose{font-size:22px;color:var(--oxblood)}
+.cart-body{flex:1;overflow-y:auto;padding:20px 26px}
+.cart-empty{text-align:center;color:rgba(43,20,22,.6);padding:44px 0;font-family:var(--serif);font-style:italic;font-size:20px}
+.cart-item{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid rgba(110,26,30,.16);align-items:center}
+.cart-item .thumb{width:58px;flex:0 0 58px}
+.cart-item .thumb svg{width:100%;height:auto;display:block}
+.cart-item h4{font-family:var(--serif);font-size:19px}
+.cart-item small{color:rgba(43,20,22,.6)}
+.qty{display:flex;align-items:center;gap:12px;margin-top:8px}
+.qty button{width:28px;height:28px;border:1px solid rgba(110,26,30,.5);border-radius:50%;color:var(--oxblood);font-weight:800}
+.cart-item .line-price{margin-left:auto;font-family:var(--serif);font-size:19px;color:var(--oxblood);white-space:nowrap}
+.remove-btn{font-size:11px;letter-spacing:.14em;color:var(--accent);font-weight:800;text-transform:uppercase;margin-top:6px}
+.cart-foot{padding:22px 26px;border-top:1px solid rgba(110,26,30,.25)}
+.cart-total{display:flex;justify-content:space-between;font-family:var(--serif);font-size:24px;color:var(--oxblood)}
+.cart-total small{font-family:var(--sans);font-size:12px;color:rgba(43,20,22,.6);align-self:center}
+#checkoutForm{margin-top:18px;display:grid;gap:11px}
+#checkoutForm input{width:100%;padding:14px 16px;border:1px solid rgba(110,26,30,.4);border-radius:12px;background:#fffdf8;font-family:var(--sans);font-size:15px;color:var(--ink)}
+#checkoutForm input:focus{outline:2px solid var(--gold);border-color:transparent}
+.place-order{background:var(--oxblood);color:var(--cream);border-radius:999px;padding:16px;letter-spacing:.22em;font-size:12px;font-weight:800;text-transform:uppercase;transition:.3s}
+.place-order:hover{background:var(--accent)}
+.order-success{text-align:center;padding:36px 10px}
+.order-success .tick{width:74px;height:74px;border-radius:50%;background:var(--oxblood);color:var(--cream);display:grid;place-items:center;font-size:34px;margin:0 auto 18px}
+.order-success h4{font-family:var(--serif);font-size:28px;color:var(--oxblood)}
+.order-success p{color:rgba(43,20,22,.68);margin-top:10px;line-height:1.65}
+#toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,80px);background:var(--ink);color:var(--cream);padding:14px 28px;border-radius:999px;z-index:160;font-size:14px;font-weight:600;transition:.45s;box-shadow:0 18px 40px rgba(0,0,0,.3);max-width:92vw;text-align:center}
+#toast.show{transform:translate(-50%,0)}
+.wa-float{position:fixed;right:22px;bottom:22px;z-index:95;width:58px;height:58px;border-radius:50%;background:#1faa55;color:#fff;display:grid;place-items:center;box-shadow:0 16px 34px rgba(0,0,0,.28);transition:.3s}
+.wa-float:hover{transform:translateY(-3px)}
+/* Responsive */
+@media(max-width:1020px){
+  .product-grid{grid-template-columns:1fr 1fr}
+  .polaroid-lane{display:none}
+  .comp-grid{grid-template-columns:1fr;justify-items:center}
+  .comp-center{order:-1}
+  .notes-block{margin-top:34px;width:min(520px,100%)}
+  .notes-right{text-align:left}.notes-right .nb-head{flex-direction:row}
+  .review-grid{grid-template-columns:1fr}
+}
+@media(max-width:680px){
+  header{padding:14px 14px}
+  .logo .logo-name{font-size:17px}
+  .logo .logo-sub{font-size:12px}
+  .menu-pill{padding:10px 16px}
+  .lang-pill span{padding:6px 9px}
+  .wrap{padding:0 20px}
+  .home-left{left:20px;top:15%;max-width:250px}
+  .home-left h1{font-size:23px}
+  .home-counter{margin-top:16px;padding:7px 13px;font-size:11px}
+  .home-right{display:none}
+  .bottle-item{width:min(34vh,200px);top:41%}
+  #sealWrap{width:165vw;bottom:-30vh}
+  .home-info{bottom:3vh}
+  .home-info h2{font-size:44px}
+  .arrow-btn{width:46px;height:46px}
+  .scroll-hint{font-size:10px}
+  #product{padding-top:118px}
+  .product-grid{grid-template-columns:1fr}
+  .p-stage{order:-1}
+  .p-bottle{width:min(34vh,260px)}
+  .p-title2{text-align:left}
+  .arc-track{padding:44px 20px 22px}
+  .arc-card{flex-basis:72vw}
+  .arc-card .card-face{height:340px}
+  .worn-card{flex-basis:76vw}
+  .worn-face{height:400px}
+  .tunnel-foot{left:20px;right:20px}
+  .footer-bar{padding:22px 20px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<div id="preloader" aria-label="AL-HAVI intro">
+  <canvas id="introCanvas" aria-hidden="true"></canvas>
+  <div id="mistVeil" aria-hidden="true"></div>
+  <div class="pl-logo">
+    <svg width="24" height="30" viewBox="0 0 44 54" fill="none" aria-hidden="true"><rect x="17" y="2" width="10" height="9" rx="2" fill="#6e1a1e"/><rect x="8" y="15" width="28" height="36" rx="7" stroke="#6e1a1e" stroke-width="2.6"/><path d="M22 25c4.5 5.4 6.5 8.6 6.5 11.6a6.5 6.5 0 1 1-13 0C15.5 33.6 17.5 30.4 22 25z" fill="#b3261e"/></svg>
+    <div class="pl-name">AL-HAVI</div>
+    <div class="pl-sub">Parfums</div>
+  </div>
+  <div class="pl-tag">Unleash your signature scent</div>
+  <button id="skipBtn" type="button">Skip</button>
+</div>
+
+<header>
+  <div class="lang-pill" aria-label="Language"><span class="on">EN</span><span>UR</span></div>
+  <a class="logo" href="#home" aria-label="AL-HAVI home">
+    <svg width="26" height="32" viewBox="0 0 44 54" fill="none" aria-hidden="true"><rect x="17" y="2" width="10" height="9" rx="2" fill="#6e1a1e"/><rect x="8" y="15" width="28" height="36" rx="7" stroke="#6e1a1e" stroke-width="2.6"/><path d="M22 25c4.5 5.4 6.5 8.6 6.5 11.6a6.5 6.5 0 1 1-13 0C15.5 33.6 17.5 30.4 22 25z" fill="#b3261e"/></svg>
+    <div class="logo-name">AL-HAVI</div>
+    <div class="logo-sub">Parfums</div>
+  </a>
+  <div class="head-right">
+    <button class="menu-pill" id="menuBtn" type="button">MENU</button>
+    <button class="bag-btn" id="bagBtn" type="button" aria-label="Open bag">
+      <svg width="19" height="21" viewBox="0 0 19 21" fill="none" aria-hidden="true"><path d="M3 7h13l-1.1 12.2a1.8 1.8 0 0 1-1.8 1.8H5.9a1.8 1.8 0 0 1-1.8-1.8L3 7z" stroke="currentColor" stroke-width="1.7"/><path d="M6.5 9V5.5a3 3 0 0 1 6 0V9" stroke="currentColor" stroke-width="1.7"/></svg>
+      <span class="bag-count" id="bagCount">0</span>
+    </button>
+  </div>
+</header>
+
+<nav id="menuOverlay" aria-label="Menu">
+  <button id="menuClose" type="button">CLOSE ✕</button>
+  <a href="#home">Collection</a>
+  <a href="#product">The Perfume</a>
+  <a href="#other">Other Extraits</a>
+  <a href="#composition">Composition</a>
+  <a href="#worn">Worn &amp; Wanted</a>
+  <a href="#reviews">Reviews</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<!-- 2. HOME CAROUSEL -->
+<section id="home" aria-label="AL-HAVI collection">
+  <div class="home-left">
+    <div class="caps" style="color:var(--oxblood)">Collection Nº1</div>
+    <h1>Ten signature scents,<br>long-lasting <span class="italic-accent">&amp; premium.</span></h1>
+    <div class="home-counter" id="sideCounter">Nº <b>01</b> / 10</div>
+  </div>
+  <div class="home-right">
+    <div class="caps">Pakistan — Nationwide</div>
+    <p>Scroll, drag or use ← →</p>
+  </div>
+  <div id="sealWrap" aria-hidden="true">
+    <svg viewBox="0 0 1000 1000">
+      <defs>
+        <path id="sealCurve" d="M500,500 m-392,0 a392,392 0 1,1 784,0 a392,392 0 1,1 -784,0"/>
+        <path id="sealCurve2" d="M500,500 m-318,0 a318,318 0 1,1 636,0 a318,318 0 1,1 -636,0"/>
+      </defs>
+      <path id="sealShape" d=""/>
+      <circle cx="500" cy="500" r="430" fill="none" stroke="#c9a04e" stroke-width="1.6" opacity=".65"/>
+      <circle cx="500" cy="500" r="352" fill="none" stroke="#c9a04e" stroke-width="1.2" opacity=".5"/>
+      <circle cx="500" cy="500" r="288" fill="none" stroke="#c9a04e" stroke-width="1" stroke-dasharray="2 7" opacity=".55"/>
+      <g class="spin-slow">
+        <text font-family="Fraunces,serif" font-size="47" letter-spacing="7" fill="#c9a04e" font-weight="600">
+          <textPath href="#sealCurve">LONG LASTING · WE REMEMBER · SIGNATURE SCENT · AL-HAVI · COD PAKISTAN · </textPath>
+        </text>
+      </g>
+      <g class="spin-rev">
+        <text font-family="Manrope,sans-serif" font-size="19" letter-spacing="6" fill="#e8cf9a">
+          <textPath href="#sealCurve2">OUD · AMBER · ROSE · MUSK · BERGAMOT · VANILLA · SANDALWOOD · LEATHER · IRIS · JASMINE · </textPath>
+        </text>
+      </g>
+    </svg>
+  </div>
+  <div id="carousel" aria-label="Perfume carousel, drag or use arrow keys"></div>
+  <div class="home-info">
+    <div class="p-no" id="homeNo">Nº 01 / 10</div>
+    <h2 id="homeName">Royal Elegance</h2>
+    <div class="p-notes" id="homeNotes">WOODY — AMBER</div>
+    <div class="home-nav">
+      <button class="arrow-btn" id="prevBtn" type="button" aria-label="Previous perfume">←</button>
+      <span class="scroll-hint">Scroll to discover</span>
+      <button class="arrow-btn" id="nextBtn" type="button" aria-label="Next perfume">→</button>
+    </div>
+  </div>
+</section>
+
+<!-- 3. PRODUCT HERO -->
+<section id="product" aria-label="Selected perfume">
+  <div class="leaf-shadow" style="width:420px;height:300px;top:6%;left:16%"></div>
+  <div class="leaf-shadow" style="width:360px;height:260px;top:12%;right:8%;animation-delay:-3s"></div>
+  <div class="leaf-shadow" style="width:300px;height:220px;bottom:10%;left:44%;animation-delay:-6s"></div>
+  <div class="wrap">
+    <div class="product-grid">
+      <div>
+        <div class="caps p-title-no" id="pNo">Nº01</div>
+        <div class="giant p-title1" id="pTitle1">ROYAL</div>
+        <div class="p-title2" id="pTitle2">Elegance</div>
+        <div class="p-rule"><span class="caps" id="pNotesLine">Woody — Amber</span></div>
+        <div class="p-tag" id="pTag">Warm hands, long roads.</div>
+        <p class="p-desc" id="pDesc"></p>
+        <div class="p-composed">
+          <div class="seal-badge"><div><small>AL-HAVI</small><b id="pBadgeNo">01</b><small>EXTRAIT</small></div></div>
+          <div>
+            <div class="caps" style="color:var(--oxblood)">Composed in</div>
+            <div class="where">Pakistan — <span class="italic-accent">Nationwide</span></div>
+            <div class="p-notes-list" id="pNotesList"></div>
+          </div>
+        </div>
+        <div class="buy-row">
+          <div class="price"><span id="pPrice">Rs 3,499</span><small>Demo price</small></div>
+          <div class="size-btns" id="sizeBtns">
+            <button type="button" data-size="50ml" class="on">50ml</button>
+            <button type="button" data-size="100ml">100ml</button>
+          </div>
+          <button class="add-bag" id="addBag" type="button">Add to Bag</button>
+        </div>
+        <p class="cod-line"><b>Cash on Delivery</b> · Free home delivery all over Pakistan · Long-lasting premium fragrance</p>
+      </div>
+      <div class="p-stage">
+        <span class="leaf" style="left:2%;bottom:16%;font-size:74px;transform:rotate(-24deg)">❦</span>
+        <span class="leaf" style="right:0;bottom:26%;font-size:58px;transform:rotate(28deg)">❦</span>
+        <div class="p-bottle" id="pBottle"></div>
+        <div class="plinth"></div>
+      </div>
+      <div class="polaroid-lane" id="polaroidLane" aria-hidden="true"></div>
+    </div>
+    <div class="product-foot">
+      <span class="caps" id="pCounter">Nº 01 / 10</span>
+      <span class="caps">Extrait — Long Lasting</span>
+    </div>
+  </div>
+</section>
+
+<!-- 4. STORY -->
+<section id="story" aria-label="AL-HAVI story">
+  <div class="wrap">
+    <div class="caps sec-kicker reveal">The House — Since 2024</div>
+    <p class="story-text" id="storyText" style="margin-top:26px"></p>
+    <div class="stats">
+      <div class="stat reveal"><b><span class="count" data-count="500">0</span>+</b><span>Happy Customers</span></div>
+      <div class="stat reveal"><b><span class="count" data-count="20">0</span>+</b><span>Fragrances</span></div>
+      <div class="stat reveal"><b>All PK</b><span>Nationwide Delivery</span></div>
+      <div class="stat reveal"><b>COD</b><span>Cash on Delivery</span></div>
+    </div>
+  </div>
+  <div class="marquee" aria-hidden="true"><div class="marquee-track" id="storyMarquee"></div></div>
+</section>
+
+<!-- 5. OTHER EXTRAITS -->
+<section id="other" aria-label="Other extraits">
+  <div class="wrap other-head">
+    <h2 class="giant other-title reveal">OTHER <em>extraits</em></h2>
+    <a class="view-all" href="#home">VIEW THE WHOLE COLLECTION →</a>
+  </div>
+  <div class="arc-track" id="otherTrack" aria-label="Drag to explore perfumes"></div>
+  <div class="marquee diag-marquee" aria-hidden="true"><div class="marquee-track" id="otherMarquee"></div></div>
+</section>
+
+<!-- 6. TUNNEL -->
+<section id="tunnelWrap" aria-label="Into the scent">
+  <div class="tunnel-sticky" id="tunnelSticky">
+    <div class="rings" aria-hidden="true"></div>
+    <div id="tunnelWords" aria-hidden="true"></div>
+    <div class="tunnel-bottle" id="tunnelBottle"></div>
+    <div class="tunnel-foot">
+      <span class="caps">Into the scent — keep scrolling</span>
+      <span class="tunnel-count"><span id="tunnelCount">000</span> <small>/ 100</small></span>
+    </div>
+  </div>
+</section>
+
+<!-- 7. COMPOSITION -->
+<section id="composition" aria-label="The composition">
+  <div class="wrap">
+    <div class="caps sec-kicker reveal">The Composition</div>
+    <div class="comp-grid">
+      <div>
+        <h2 class="giant comp-title reveal">THREE MOVEMENTS,<em>one signature.</em></h2>
+        <div class="notes-block reveal" id="topBlock">
+          <div class="nb-head"><b>I</b><span class="caps">Top Notes</span></div>
+          <ul id="topNotes"></ul>
+          <p>The first fifteen minutes</p>
+        </div>
+      </div>
+      <div class="comp-center">
+        <svg class="comp-ring" viewBox="0 0 520 520" aria-hidden="true">
+          <defs><path id="compCurve" d="M260,260 m-238,0 a238,238 0 1,1 476,0 a238,238 0 1,1 -476,0"/></defs>
+          <circle cx="260" cy="260" r="206" fill="none" stroke="rgba(110,26,30,.35)" stroke-width="1"/>
+          <text font-family="Manrope,sans-serif" font-size="17" letter-spacing="7" fill="#6e1a1e" font-weight="700">
+            <textPath href="#compCurve" id="compRingText"></textPath>
+          </text>
+        </svg>
+        <div class="comp-bottle" id="compBottle"></div>
+      </div>
+      <div class="notes-right">
+        <div class="notes-block reveal" id="heartBlock" style="margin-top:0">
+          <div class="nb-head"><b>II</b><span class="caps">Heart Notes</span></div>
+          <ul id="heartNotes"></ul>
+          <p>From the first hour</p>
+        </div>
+        <div class="notes-block reveal" id="baseBlock">
+          <div class="nb-head"><b>III</b><span class="caps">Base Notes</span></div>
+          <ul id="baseNotes"></ul>
+          <p>What stays on the skin</p>
+        </div>
+      </div>
+    </div>
+    <div class="comp-progress">
+      <div class="cp-labels" id="cpLabels">
+        <button type="button" data-stage="0" class="on">TOP</button>
+        <button type="button" data-stage="1">HEART</button>
+        <button type="button" data-stage="2">BASE</button>
+      </div>
+      <div class="cp-bar"><div class="cp-fill" id="cpFill" style="width:33%"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. WORN & WANTED -->
+<section id="worn" aria-label="Worn and wanted">
+  <div class="wrap worn-head">
+    <h2 class="giant worn-title reveal">WORN <em>&amp; wanted</em></h2>
+    <div class="filters" id="wornFilters">
+      <button type="button" data-filter="ALL" class="on">ALL</button>
+      <button type="button" data-filter="ATELIER">ATELIER</button>
+      <button type="button" data-filter="CAMPAIGN">CAMPAIGN</button>
+      <button type="button" data-filter="NIGHT">NIGHT</button>
+      <button type="button" data-filter="SKIN">SKIN</button>
+    </div>
+  </div>
+  <div class="arc-track" id="wornTrack" aria-label="Drag campaign cards"></div>
+  <div class="marquee diag-marquee" aria-hidden="true"><div class="marquee-track" id="wornMarquee"></div></div>
+</section>
+
+<!-- 9. REVIEWS + FAQ -->
+<section id="reviews" aria-label="Reviews and questions">
+  <div class="wrap">
+    <div class="caps sec-kicker reveal">Worn &amp; Loved — Pakistan</div>
+    <h2 class="sec-title reveal">Fragrance bohot <span class="italic-accent">long lasting</span> hai.</h2>
+    <div class="review-grid">
+      <article class="review reveal">
+        <div class="stars">★★★★★</div>
+        <p>“Fragrance bohot long lasting hai, pura din fresh feel aata hai. Highly recommended!”</p>
+        <footer><b>Ali Khan</b> · Lahore · Verified</footer>
+      </article>
+      <article class="review reveal">
+        <div class="stars">★★★★★</div>
+        <p>“Packaging aur quality dono premium level ki hain. Bilkul luxury brand feel aati hai.”</p>
+        <footer><b>Usman Raza</b> · Karachi · Verified</footer>
+      </article>
+      <article class="review reveal">
+        <div class="stars">★★★★★</div>
+        <p>“Royal Elegance mera favorite ban gaya hai. Smell classy aur unique hai.”</p>
+        <footer><b>Ahmed Bilal</b> · Islamabad · Verified</footer>
+      </article>
+    </div>
+    <div class="faq" id="faq">
+      <div class="faq-item">
+        <button class="faq-q" type="button">Cash on Delivery available hai?<span>+</span></button>
+        <div class="faq-a"><p>Ji haan — AL-HAVI par Cash on Delivery poore Pakistan mein available hai. Order ghar par mile, phir payment karein. Delivery bilkul free hai.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button">Fragrance kitni der long lasting hai?<span>+</span></button>
+        <div class="faq-a"><p>AL-HAVI perfumes premium ingredients se bane hain aur long-lasting performance ke liye design kiye gaye hain — subah lagayein, shaam tak signature scent saath rahe.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button">Order kaise karun?<span>+</span></button>
+        <div class="faq-a"><p>Apna perfume chunein, size select karein, Add to Bag dabayein aur COD form mein naam, phone, city aur address likh dein. Ya WhatsApp par direct order karein.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button">Men aur women dono ke liye hai?<span>+</span></button>
+        <div class="faq-a"><p>Ji — collection mein men, women aur unisex teeno tarah ke signature scents hain. Har perfume ke notes page par diye gaye hain taake aap apni personality ke hisab se chun sakein.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10. CONTACT + FOOTER -->
+<section id="contact" aria-label="Contact AL-HAVI">
+  <div class="wrap">
+    <div class="caps reveal">AL-HAVI Parfums — Since 2024</div>
+    <h2 class="reveal">Unleash your<br><em>signature scent.</em></h2>
+    <div class="contact-btns reveal">
+      <button class="btn-cream" id="copyEmail" type="button">Copy Email</button>
+      <a class="btn-outline" id="waBtn" href="https://wa.me/923000000000?text=Assalamualaikum!%20Mujhe%20AL-HAVI%20perfume%20order%20karna%20hai." target="_blank" rel="noopener">WhatsApp Order</a>
+      <a class="btn-outline" href="#home">Shop Collection</a>
+    </div>
+  </div>
+  <div class="giant-wordmark" aria-hidden="true">AL-HAVI</div>
+  <div class="footer-bar">
+    <span>© AL-HAVI Parfums — Pakistan</span>
+    <span>COD · Free Delivery · Long Lasting</span>
+    <span>Demo prices — asal prices jald update hongi</span>
+  </div>
+</section>
+
+<a class="wa-float" href="https://wa.me/923000000000?text=Assalamualaikum!%20Mujhe%20AL-HAVI%20perfume%20order%20karna%20hai." target="_blank" rel="noopener" aria-label="WhatsApp par order karein">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.1z"/></svg>
+</a>
+
+<!-- 11. CART -->
+<div id="cartScrim"></div>
+<aside id="cartDrawer" aria-label="Shopping bag">
+  <div class="cart-head">
+    <h3>Your Bag</h3>
+    <button id="cartClose" type="button" aria-label="Close bag">✕</button>
+  </div>
+  <div class="cart-body" id="cartBody"></div>
+  <div class="cart-foot" id="cartFoot">
+    <div class="cart-total"><span>Total</span><small>Free delivery · COD</small><span id="cartTotal">Rs 0</span></div>
+    <form id="checkoutForm">
+      <input name="name" type="text" placeholder="Poora naam" required autocomplete="name">
+      <input name="phone" type="tel" placeholder="Phone / WhatsApp number" required autocomplete="tel">
+      <input name="city" type="text" placeholder="City" required autocomplete="address-level2">
+      <input name="address" type="text" placeholder="Poora address" required autocomplete="street-address">
+      <button class="place-order" type="submit">Place COD Order</button>
+    </form>
+  </div>
+</aside>
+<div id="toast" role="status"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+"use strict";
+var $=function(s,c){return (c||document).querySelector(s)};
+var $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+var fmt=function(n){return "Rs "+n.toLocaleString("en-PK")};
+var pad=function(n){return (n<10?"0":"")+n};
+
+/* ---------- Data: 10 perfumes ---------- */
+var PRODUCTS=[
+ {name:"Royal Elegance",notes:"WOODY — AMBER",gender:"Men",price:3499,shape:"round",cap:"sphere",liquid:["#e8a04c","#9a4a12"],seal:"#5a1418",tint:"#f0e4d4",labelDark:false,tag:"Warm hands, long roads.",desc:"Saddle-warm amber and polished woods — a classy, unique signature that stays from morning meetings to late evenings.",top:["Black tea","Bergamot","Juniper"],heart:["Leather","Birch","Iris"],base:["Amber","Patchouli","Musk"]},
+ {name:"Blush Aura",notes:"FLORAL — MUSK",gender:"Women",price:3299,shape:"tall",cap:"cylinder",liquid:["#f3c6c0","#c96a72"],seal:"#7c2a30",tint:"#f4e6dd",labelDark:false,tag:"Soft light on skin.",desc:"A smooth, attractive blush of rose and clean musk — the scent that quietly collects compliments all day.",top:["Pink pepper","Pear","Bergamot"],heart:["Rose","Peony","Jasmine"],base:["White musk","Sandalwood","Vanilla"]},
+ {name:"Noir Intense",notes:"LEATHER — SMOKY",gender:"Men",price:3799,shape:"square",cap:"blackcube",liquid:["#8a3b2e","#33120f"],seal:"#2b1416",tint:"#ece0d2",labelDark:true,tag:"After dark, unmistakable.",desc:"Smoked leather, dark spices and a deep woody trail — bold, premium and made for the night.",top:["Cardamom","Black pepper","Grapefruit"],heart:["Leather","Iris","Clove"],base:["Oud","Vetiver","Amber"]},
+ {name:"Golden Hour",notes:"CITRUS — VANILLA",gender:"Unisex",price:3199,shape:"flask",cap:"goldcube",liquid:["#f6cf7d","#d18a1f"],seal:"#6e3a14",tint:"#f3ead6",labelDark:false,tag:"Sunset, bottled.",desc:"Bright citrus melting into warm vanilla and amber — fresh at first spray, golden for hours.",top:["Sicilian lemon","Mandarin","Neroli"],heart:["Orange blossom","Jasmine","Honey"],base:["Vanilla","Amber","Tonka"]},
+ {name:"Velvet Oud",notes:"OUD — ROSE",gender:"Unisex",price:4299,shape:"round",cap:"sphere",liquid:["#b04a3a","#571a1e"],seal:"#571a1e",tint:"#efe0d2",labelDark:true,tag:"Velvet over embers.",desc:"Rich oud wrapped in velvet rose — luxurious, long-lasting and unmistakably premium.",top:["Saffron","Raspberry","Bergamot"],heart:["Taif rose","Oud","Patchouli"],base:["Amber","Musk","Sandalwood"]},
+ {name:"Citrus Veil",notes:"GREEN — FRESH",gender:"Women",price:2999,shape:"square",cap:"cube",liquid:["#eef0d8","#b9c184"],seal:"#4c5228",tint:"#eef0dd",labelDark:false,tag:"Morning, still on you.",desc:"Green fig, neroli and a clean musky veil — light, fresh and elegant for every day.",top:["Bergamot","Green fig","Lemon"],heart:["Neroli","Fig leaf","Jasmine"],base:["White musk","Cedar","Ambrette"]},
+ {name:"Amber Dusk",notes:"AMBER — SPICE",gender:"Men",price:3599,shape:"jar",cap:"wide",liquid:["#d98a3d","#7c3c10"],seal:"#5f2c10",tint:"#f1e5d2",labelDark:false,tag:"Dusk settles warm.",desc:"Warm amber, cinnamon spice and dried fruits — a rich evening scent with serious staying power.",top:["Cinnamon","Orange","Nutmeg"],heart:["Amber","Plum","Tobacco flower"],base:["Benzoin","Vanilla","Leather"]},
+ {name:"Midnight Rose",notes:"ROSE — WOODY",gender:"Women",price:3699,shape:"tall",cap:"blackcube",liquid:["#c94f5e","#6e1a26"],seal:"#6e1a26",tint:"#f2e2da",labelDark:true,tag:"A rose after midnight.",desc:"Dark rose over ebony woods — romantic, mysterious and made to be remembered.",top:["Lychee","Pink pepper","Bergamot"],heart:["Damask rose","Peony","Oud"],base:["Ebony wood","Patchouli","Musk"]},
+ {name:"White Musk",notes:"CLEAN — POWDERY",gender:"Unisex",price:2899,shape:"flask",cap:"cube",liquid:["#f7f1e3","#d9c9a8"],seal:"#6b5a3e",tint:"#f4eee0",labelDark:false,tag:"Clean, close, calm.",desc:"Powdery white musk and soft florals — the fresh, just-showered signature for daily wear.",top:["Aldehydes","Bergamot","Pear"],heart:["Iris","Violet","Jasmine"],base:["White musk","Sandalwood","Amber"]},
+ {name:"Sandal Cream",notes:"SANDAL — CREAMY",gender:"Unisex",price:3399,shape:"square",cap:"wide",liquid:["#ecd9ae","#b98d4e"],seal:"#5c4020",tint:"#f2e8d4",labelDark:false,tag:"Cream over warm wood.",desc:"Creamy sandalwood, coconut milk and soft vanilla — smooth, cosy and quietly luxurious.",top:["Coconut","Bergamot","Cardamom"],heart:["Sandalwood","Iris","Fig milk"],base:["Vanilla","Musk","Cedar"]}
+];
+
+/* ---------- Procedural SVG bottles ---------- */
+var uid=0;
+function bottleSVG(p){
+  uid++;var id="g"+uid;
+  var body="",labelY=196;
+  if(p.shape==="round"){body='<rect x="34" y="128" width="132" height="142" rx="56"/>';labelY=192;}
+  else if(p.shape==="square"){body='<rect x="40" y="134" width="120" height="136" rx="12"/>';labelY=196;}
+  else if(p.shape==="tall"){body='<rect x="58" y="124" width="84" height="150" rx="14"/>';labelY=200;}
+  else if(p.shape==="flask"){body='<path d="M56 140 Q100 118 144 140 L154 252 Q100 286 46 252 Z"/>';labelY=198;}
+  else{body='<rect x="28" y="162" width="144" height="108" rx="30"/>';labelY=204;}
+  var cap="";
+  if(p.cap==="sphere")cap='<circle cx="100" cy="66" r="43" fill="url(#wood'+id+')"/><rect x="81" y="102" width="38" height="12" rx="3" fill="url(#gold'+id+')"/>';
+  else if(p.cap==="cube")cap='<rect x="63" y="52" width="74" height="64" rx="7" fill="url(#stone'+id+')"/><rect x="84" y="112" width="32" height="10" fill="url(#gold'+id+')"/>';
+  else if(p.cap==="blackcube")cap='<rect x="66" y="46" width="68" height="72" rx="6" fill="url(#black'+id+')"/><rect x="84" y="114" width="32" height="10" fill="url(#gold'+id+')"/>';
+  else if(p.cap==="cylinder")cap='<rect x="71" y="44" width="58" height="72" rx="9" fill="url(#black'+id+')"/><rect x="84" y="112" width="32" height="10" fill="url(#gold'+id+')"/>';
+  else if(p.cap==="goldcube")cap='<rect x="64" y="54" width="72" height="60" rx="7" fill="url(#gold'+id+')"/><rect x="84" y="110" width="32" height="10" fill="#8a6420"/>';
+  else cap='<rect x="46" y="104" width="108" height="50" rx="11" fill="url(#wood'+id+')"/><rect x="84" y="150" width="32" height="10" fill="url(#gold'+id+')"/>';
+  var words=p.name.split(" ");
+  var line1=words[0],line2=words.slice(1).join(" ");
+  var labBg=p.labelDark?"#241012":"#f7efdd",labTx=p.labelDark?"#f2e3c8":"#2b1416",labSub=p.labelDark?"#c9a04e":"#6e1a1e";
+  return '<svg viewBox="0 0 200 300" role="img" aria-label="AL-HAVI '+p.name+' perfume bottle">'
+  +'<defs>'
+  +'<linearGradient id="liq'+id+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+p.liquid[0]+'"/><stop offset="1" stop-color="'+p.liquid[1]+'"/></linearGradient>'
+  +'<linearGradient id="glass'+id+'" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff" stop-opacity=".55"/><stop offset=".28" stop-color="#ffffff" stop-opacity=".08"/><stop offset=".72" stop-color="#ffffff" stop-opacity="0"/><stop offset="1" stop-color="#3a1408" stop-opacity=".28"/></linearGradient>'
+  +'<radialGradient id="wood'+id+'" cx=".35" cy=".3" r=".95"><stop offset="0" stop-color="#c08a5a"/><stop offset=".55" stop-color="#7c4a28"/><stop offset="1" stop-color="#4a2a14"/></radialGradient>'
+  +'<linearGradient id="gold'+id+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ecd28a"/><stop offset=".5" stop-color="#c9a04e"/><stop offset="1" stop-color="#8a6420"/></linearGradient>'
+  +'<linearGradient id="stone'+id+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2e8d8"/><stop offset="1" stop-color="#cbb894"/></linearGradient>'
+  +'<linearGradient id="black'+id+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a3438"/><stop offset=".5" stop-color="#1c0f11"/><stop offset="1" stop-color="#000000"/></linearGradient>'
+  +'</defs>'
+  +cap
+  +'<rect x="88" y="112" width="24" height="24" fill="#e9dcc4" opacity=".85"/>'
+  +'<g fill="url(#liq'+id+')">'+body+'</g>'
+  +'<g fill="url(#glass'+id+')">'+body+'</g>'
+  +'<ellipse cx="66" cy="182" rx="11" ry="46" fill="#ffffff" opacity=".38" transform="rotate(7 66 182)"/>'
+  +'<ellipse cx="140" cy="160" rx="6" ry="24" fill="#ffffff" opacity=".25" transform="rotate(-6 140 160)"/>'
+  +'<g><rect x="58" y="'+(labelY-34)+'" width="84" height="68" fill="'+labBg+'" stroke="#c9a04e" stroke-width="1.2"/>'
+  +'<text x="100" y="'+(labelY-18)+'" text-anchor="middle" font-family="Manrope,sans-serif" font-size="8.5" letter-spacing="3" fill="'+labSub+'" font-weight="700">AL-HAVI</text>'
+  +'<text x="100" y="'+(labelY+2)+'" text-anchor="middle" font-family="Fraunces,serif" font-style="italic" font-size="16" fill="'+labTx+'">'+line1+'</text>'
+  +(line2?'<text x="100" y="'+(labelY+20)+'" text-anchor="middle" font-family="Fraunces,serif" font-style="italic" font-size="16" fill="'+labTx+'">'+line2+'</text>':"")
+  +'</g></svg>';
+}
+
+/* ---------- State ---------- */
+var selected=0,size="50ml",cart={};
+function priceOf(p,s){return s==="100ml"?Math.round(p.price*1.6/100)*100-1:p.price}
+function toast(msg){var t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove("show")},2600)}
+
+/* ---------- Preloader: asal 3D bottle (three.js) gol ghoome -> cap khule -> nozzle press -> spray -> home ---------- */
+var pre=$("#preloader");
+(function(){
+  var veil=$("#mistVeil"),canvas=$("#introCanvas");
+  var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var phase="run",raf=0,renderer=null,t0=performance.now(),tSkip=0;
+  document.documentElement.style.overflow="hidden";
+  function unlock(){document.documentElement.style.overflow=""}
+  function closePre(){
+    if(phase==="done")return;phase="done";
+    cancelAnimationFrame(raf);
+    pre.classList.add("done");unlock();
+    setTimeout(function(){
+      if(renderer){try{renderer.dispose()}catch(e){}}
+      if(pre.parentNode)pre.parentNode.removeChild(pre);
+    },1000);
+  }
+  function reveal(){
+    if(phase==="done"||phase==="revealing")return;phase="revealing";
+    veil.classList.add("on");pre.classList.add("revealing");
+    setTimeout(unlock,500);
+    setTimeout(closePre,1450);
+  }
+  $("#skipBtn").addEventListener("click",function(ev){ev.stopPropagation();closePre();});
+  setTimeout(closePre,9500); /* failsafe, kabhi atke na */
+  if(reduced||!window.THREE){ setTimeout(reveal,reduced?350:60); return; } /* three.js na aaye to seedha home */
+
+  var scene,camera,bottle,cap,nozzle,spray,mist,shadow;
+  try{ build(); }catch(e){ reveal(); return; } /* WebGL fail ho to bhi home aa jaye */
+
+  function labelTexture(){
+    var c=document.createElement("canvas");c.width=512;c.height=400;
+    var x=c.getContext("2d");
+    x.fillStyle="#f7efdd";x.fillRect(0,0,512,400);
+    x.strokeStyle="#c9a04e";x.lineWidth=5;x.strokeRect(18,18,476,364);
+    x.strokeStyle="rgba(201,160,78,.55)";x.lineWidth=2;x.strokeRect(34,34,444,332);
+    x.textAlign="center";x.fillStyle="#6e1a1e";
+    x.font="700 34px Manrope, sans-serif";
+    try{x.letterSpacing="12px"}catch(e){}
+    x.fillText("AL-HAVI",262,112);
+    x.fillStyle="#c9a04e";x.fillRect(176,136,160,3);
+    x.fillStyle="#2b1416";x.font="italic 600 74px Fraunces, Georgia, serif";
+    x.fillText("Royal",256,232);
+    x.fillText("Elegance",256,312);
+    x.fillStyle="#6e1a1e";x.font="700 21px Manrope, sans-serif";
+    x.fillText("PARFUMS",262,358);
+    var tex=new THREE.CanvasTexture(c);
+    tex.anisotropy=4;tex.encoding=THREE.sRGBEncoding;
+    return tex;
+  }
+  function softTexture(){
+    var c=document.createElement("canvas");c.width=c.height=128;
+    var x=c.getContext("2d");
+    var g=x.createRadialGradient(64,64,2,64,64,62);
+    g.addColorStop(0,"rgba(255,252,246,1)");
+    g.addColorStop(.35,"rgba(250,242,230,.55)");
+    g.addColorStop(1,"rgba(250,242,230,0)");
+    x.fillStyle=g;x.fillRect(0,0,128,128);
+    return new THREE.CanvasTexture(c);
+  }
+  function roundedBody(w,h,r,depth){
+    var sh=new THREE.Shape(),x=-w/2,y=-h/2;
+    sh.moveTo(x+r,y);sh.lineTo(x+w-r,y);sh.quadraticCurveTo(x+w,y,x+w,y+r);
+    sh.lineTo(x+w,y+h-r);sh.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+    sh.lineTo(x+r,y+h);sh.quadraticCurveTo(x,y+h,x,y+h-r);
+    sh.lineTo(x,y+r);sh.quadraticCurveTo(x,y,x+r,y);
+    var geo=new THREE.ExtrudeGeometry(sh,{depth:depth,bevelEnabled:true,bevelThickness:.13,bevelSize:.11,bevelSegments:4,curveSegments:24});
+    geo.translate(0,0,-depth/2);
+    return geo;
+  }
+
+  function build(){
+    renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true,alpha:true});
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+    renderer.outputEncoding=THREE.sRGBEncoding;
+    scene=new THREE.Scene();
+    camera=new THREE.PerspectiveCamera(38,1,.1,60);
+    camera.position.set(0,.35,8.2);camera.lookAt(0,.25,0);
+
+    scene.add(new THREE.AmbientLight(0xfff2e0,.85));
+    var key=new THREE.DirectionalLight(0xffffff,1.25);key.position.set(3.5,5,5);scene.add(key);
+    var rim=new THREE.PointLight(0xffc98a,1.1,20);rim.position.set(-4,2.5,3);scene.add(rim);
+    var fill=new THREE.PointLight(0xffffff,.45,20);fill.position.set(0,-2,5);scene.add(fill);
+
+    bottle=new THREE.Group();scene.add(bottle);
+
+    /* Amber glass body + andar liquid */
+    var liquid=new THREE.Mesh(roundedBody(1.52,1.86,.34,.62),
+      new THREE.MeshPhysicalMaterial({color:0xa85a14,roughness:.22,metalness:0,clearcoat:.7,transparent:true,opacity:.96}));
+    liquid.position.y=-.72;bottle.add(liquid);
+    var glass=new THREE.Mesh(roundedBody(1.68,2.0,.38,.72),
+      new THREE.MeshPhysicalMaterial({color:0xd98a3d,roughness:.08,metalness:0,clearcoat:1,clearcoatRoughness:.08,transparent:true,opacity:.42}));
+    glass.position.y=-.72;bottle.add(glass);
+    /* Glass ki chamak wali patti */
+    var shine=new THREE.Mesh(new THREE.PlaneGeometry(.17,1.45),
+      new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.34,depthWrite:false}));
+    shine.position.set(-.52,-.7,.5);shine.rotation.z=.1;bottle.add(shine);
+
+    /* Label — AL-HAVI saaf parha jaye */
+    var label=new THREE.Mesh(new THREE.PlaneGeometry(1.06,.83),
+      new THREE.MeshStandardMaterial({map:labelTexture(),roughness:.65}));
+    label.position.set(0,-.78,.505);bottle.add(label);
+
+    /* Gold neck/collar */
+    var gold=new THREE.MeshStandardMaterial({color:0xc9a04e,roughness:.28,metalness:.85});
+    var neck=new THREE.Mesh(new THREE.CylinderGeometry(.3,.36,.34,40),gold);
+    neck.position.y=.42;bottle.add(neck);
+    var collar=new THREE.Mesh(new THREE.CylinderGeometry(.42,.42,.13,40),gold);
+    collar.position.y=.3;bottle.add(collar);
+
+    /* Nozzle/actuator — cap ke neeche, hole saamne */
+    nozzle=new THREE.Group();
+    var stem=new THREE.Mesh(new THREE.CylinderGeometry(.1,.1,.3,24),
+      new THREE.MeshStandardMaterial({color:0xe9dcc4,roughness:.4}));
+    stem.position.y=.68;nozzle.add(stem);
+    var actuator=new THREE.Mesh(new THREE.CylinderGeometry(.23,.23,.44,36),gold);
+    actuator.position.y=.95;nozzle.add(actuator);
+    var actTop=new THREE.Mesh(new THREE.CylinderGeometry(.19,.23,.07,36),
+      new THREE.MeshStandardMaterial({color:0xe8c87a,roughness:.25,metalness:.85}));
+    actTop.position.y=1.2;nozzle.add(actTop);
+    var hole=new THREE.Mesh(new THREE.CircleGeometry(.045,20),
+      new THREE.MeshBasicMaterial({color:0x2b1608}));
+    hole.position.set(0,1.08,.232);nozzle.add(hole);
+    bottle.add(nozzle);
+
+    /* Bara cap — lakdi wala gola, gold ring ke saath */
+    cap=new THREE.Group();
+    var capBall=new THREE.Mesh(new THREE.SphereGeometry(.6,48,36),
+      new THREE.MeshStandardMaterial({color:0x7c4a28,roughness:.42,metalness:.05}));
+    capBall.scale.set(1,.96,1);cap.add(capBall);
+    var capRing=new THREE.Mesh(new THREE.CylinderGeometry(.34,.38,.14,40),gold);
+    capRing.position.y=-.55;cap.add(capRing);
+    cap.position.y=1.28;bottle.add(cap);
+
+    /* Neeche naram saaya */
+    var sc=document.createElement("canvas");sc.width=sc.height=256;
+    var sx=sc.getContext("2d");
+    var sg=sx.createRadialGradient(128,128,8,128,128,124);
+    sg.addColorStop(0,"rgba(90,20,24,.42)");sg.addColorStop(1,"rgba(90,20,24,0)");
+    sx.fillStyle=sg;sx.fillRect(0,0,256,256);
+    shadow=new THREE.Mesh(new THREE.PlaneGeometry(3.1,1.15),
+      new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(sc),transparent:true,depthWrite:false}));
+    shadow.rotation.x=-Math.PI/2;shadow.position.y=-1.86;scene.add(shadow);
+
+    /* Spray: bareek qatre (Points) + halki mist (Sprites), nozzle hole se camera ki taraf */
+    var mobile=window.innerWidth<680;
+    var N=mobile?1000:2200;
+    var pos=new Float32Array(N*3),col=new Float32Array(N*3),vel=[],life=new Float32Array(N);
+    var cWhite=new THREE.Color(0xfffaf0),cGold=new THREE.Color(0xe8c87a),tmp=new THREE.Color();
+    for(var i=0;i<N;i++){
+      pos[i*3]=0;pos[i*3+1]=1.08;pos[i*3+2]=.25;
+      var a=Math.random()*Math.PI*2,spread=Math.pow(Math.random(),1.6)*.62;
+      vel.push([Math.cos(a)*spread+(Math.random()-.5)*.25,
+                Math.sin(a)*spread*.8+.55+Math.random()*.5,
+                2.6+Math.random()*2.6]);
+      life[i]=Math.random();
+      tmp.copy(Math.random()<.16?cGold:cWhite);
+      col[i*3]=tmp.r;col[i*3+1]=tmp.g;col[i*3+2]=tmp.b;
+    }
+    var pGeo=new THREE.BufferGeometry();
+    pGeo.setAttribute("position",new THREE.BufferAttribute(pos,3));
+    pGeo.setAttribute("color",new THREE.BufferAttribute(col,3));
+    spray=new THREE.Points(pGeo,new THREE.PointsMaterial({
+      size:.045,map:softTexture(),transparent:true,opacity:0,depthWrite:false,
+      vertexColors:true,sizeAttenuation:true}));
+    spray.userData={vel:vel,life:life,N:N};
+    spray.visible=false;bottle.add(spray);
+
+    mist=new THREE.Group();
+    var mTex=softTexture();
+    for(var m=0;m<(mobile?46:80);m++){
+      var sp=new THREE.Sprite(new THREE.SpriteMaterial({
+        map:mTex,transparent:true,opacity:0,depthWrite:false,color:0xfaf2e6}));
+      var ma=Math.random()*Math.PI*2,mr=Math.random()*.5;
+      sp.userData={vx:Math.cos(ma)*mr*1.5,vy:Math.sin(ma)*mr+.75+Math.random()*.6,
+                   vz:1.5+Math.random()*1.7,delay:Math.random()*.55,
+                   grow:2.2+Math.random()*2.6};
+      sp.position.set(0,1.08,.3);sp.scale.set(.3,.3,1);
+      mist.add(sp);
+    }
+    mist.visible=false;bottle.add(mist);
+
+    resize();
+    window.addEventListener("resize",resize);
+    raf=requestAnimationFrame(tick);
+  }
+  function resize(){
+    if(!renderer)return;
+    var w=window.innerWidth,h=window.innerHeight;
+    renderer.setSize(w,h,false);
+    camera.aspect=w/h;camera.updateProjectionMatrix();
+    var s=h<620?.82:(w<680?.95:1.06);
+    bottle.scale.set(s,s,s);bottle.position.y=h<620?.05:.12;
+    shadow.scale.set(s,s,s);
+  }
+  function clamp01(v){return Math.max(0,Math.min(1,v))}
+  function easeInOut(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
+  function easeOut(t){return 1-Math.pow(1-t,3)}
+
+  /* Timeline (seconds): 0.3-2.3 gol spin, 2.5-3.4 cap, 3.55 press, 3.72 spray, 4.8 reveal */
+  function tick(now){
+    if(phase==="done")return;
+    raf=requestAnimationFrame(tick);
+    var t=(now-t0)/1000+tSkip;
+
+    var spin=easeInOut(clamp01((t-.3)/2.0));
+    bottle.rotation.y=spin*Math.PI*2;
+    bottle.position.y=(window.innerHeight<620?.05:.12)+Math.sin(Math.min(t,2.6)*2.2)*.045*(1-spin*.6);
+
+    var capT=easeInOut(clamp01((t-2.5)/.9));
+    cap.position.set(capT*1.55,1.28+easeOut(clamp01((t-2.5)/.45))*.85-capT*.35,capT*.25);
+    cap.rotation.z=-capT*.5;cap.rotation.y=capT*.8;
+
+    var pressT=clamp01((t-3.55)/.18);
+    nozzle.position.y=-Math.sin(pressT*Math.PI)*.13;
+
+    if(t>=3.72){
+      spray.visible=true;mist.visible=true;
+      var st=t-3.72;
+      spray.material.opacity=Math.min(.95,st*3)*(st>1.25?Math.max(0,1-(st-1.25)/.7):1);
+      var pos=spray.geometry.attributes.position.array,vel=spray.userData.vel,life=spray.userData.life;
+      for(var i=0;i<spray.userData.N;i++){
+        var lt=st-life[i]*.45;
+        if(lt<0){pos[i*3+1]=-50;continue;}
+        var drag=1-Math.exp(-lt*1.7);
+        pos[i*3]  =vel[i][0]*drag*1.35;
+        pos[i*3+1]=1.08+vel[i][1]*drag*1.15-lt*lt*.22;
+        pos[i*3+2]=.25+vel[i][2]*drag*1.25;
+      }
+      spray.geometry.attributes.position.needsUpdate=true;
+      mist.children.forEach(function(sp){
+        var mt=st-sp.userData.delay;
+        if(mt<0){sp.material.opacity=0;return;}
+        var md=1-Math.exp(-mt*1.25);
+        sp.position.set(sp.userData.vx*md*1.8,1.08+sp.userData.vy*md*1.5,.3+sp.userData.vz*md*1.5);
+        var sc=.3+mt*sp.userData.grow;
+        sp.scale.set(sc,sc,1);
+        sp.material.opacity=Math.min(.34,mt*.55)*(mt>1.15?Math.max(0,1-(mt-1.15)/.8):1);
+      });
+    }
+    if(t>=4.85&&phase==="run")reveal();
+    renderer.render(scene,camera);
+  }
+  pre.addEventListener("click",function(){
+    var t=(performance.now()-t0)/1000+tSkip;
+    if(t<3.55)tSkip+=3.55-t;          /* tap = seedha press/spray par */
+    else if(phase==="run")reveal();   /* spray ke doran tap = home */
+  });
+})();
+
+/* ---------- Menu ---------- */
+var overlay=$("#menuOverlay");
+$("#menuBtn").addEventListener("click",function(){overlay.classList.add("open")});
+$("#menuClose").addEventListener("click",function(){overlay.classList.remove("open")});
+$$("a",overlay).forEach(function(a){a.addEventListener("click",function(){overlay.classList.remove("open")})});
+
+/* ---------- Seal star shape ---------- */
+(function(){
+  var pts=[],cx=500,cy=500,i,a,r;
+  for(i=0;i<28;i++){a=(Math.PI*2*i/28)-Math.PI/2;r=i%2===0?492:428;pts.push((cx+r*Math.cos(a)).toFixed(1)+","+(cy+r*Math.sin(a)).toFixed(1));}
+  $("#sealShape").setAttribute("d","M"+pts.join(" L")+" Z");
+})();
+
+/* ---------- Home carousel (diagonal arc) ---------- */
+var carousel=$("#carousel"),items=[],u=0,target=0,nearest=-1;
+function wrapIndex(i){return ((i%10)+10)%10;}
+function wrapDist(d){return ((d+5)%10+10)%10-5;}
+PRODUCTS.forEach(function(p,i){
+  var b=document.createElement("button");
+  b.type="button";b.className="bottle-item";b.setAttribute("aria-label",p.name);
+  b.innerHTML=bottleSVG(p);
+  b.addEventListener("click",function(){
+    if(dragMoved)return;
+    if(Math.abs(wrapDist(i-target))<0.5){document.getElementById("product").scrollIntoView({behavior:"smooth"});}
+    else goTo(i);
+  });
+  carousel.appendChild(b);items.push(b);
+});
+function layoutCarousel(){
+  var w=carousel.clientWidth,h=carousel.clientHeight;
+  var spacing=w<680?w*0.52:Math.min(w*0.235,340);
+  items.forEach(function(el,i){
+    var d=wrapDist(i-u),ad=Math.abs(d);
+    var x=d*spacing;
+    var y=-d*h*0.085+ad*ad*h*0.012;
+    var s=Math.max(0.34,1-ad*0.24);
+    var op=ad>2.7?0:Math.max(0,1-Math.max(0,ad-1.7)*0.75);
+    el.style.transform="translate(-50%,-50%) translate("+x.toFixed(1)+"px,"+y.toFixed(1)+"px) scale("+s.toFixed(3)+") rotate("+(d*-2.2).toFixed(2)+"deg)";
+    el.style.opacity=op.toFixed(2);
+    el.style.zIndex=String(30-Math.round(ad*4));
+    el.style.pointerEvents=ad<2.2?"auto":"none";
+  });
+  var n=wrapIndex(Math.round(u));
+  if(n!==nearest){nearest=n;onSelect(n);}
+}
+function tick(){
+  u+=(target-u)*0.085;
+  if(Math.abs(target-u)<0.0005){
+    u=target;
+    if(!dragging&&Math.abs(target)>=10){var shift=Math.round(target/10)*10;target-=shift;u-=shift;}
+  }
+  layoutCarousel();
+  requestAnimationFrame(tick);
+}
+function goTo(i){target=i+10*Math.round((target-i)/10);}
+$("#prevBtn").addEventListener("click",function(){goTo(Math.round(target)-1)});
+$("#nextBtn").addEventListener("click",function(){goTo(Math.round(target)+1)});
+document.addEventListener("keydown",function(e){
+  if(e.key==="ArrowLeft")goTo(Math.round(target)-1);
+  if(e.key==="ArrowRight")goTo(Math.round(target)+1);
+});
+var dragging=false,dragMoved=false,startX=0,startU=0,lastX=0,vel=0;
+carousel.addEventListener("pointerdown",function(e){
+  dragging=true;dragMoved=false;startX=lastX=e.clientX;startU=u;vel=0;
+  carousel.setPointerCapture(e.pointerId);
+});
+carousel.addEventListener("pointermove",function(e){
+  if(!dragging)return;
+  var w=carousel.clientWidth,spacing=w<680?w*0.52:Math.min(w*0.235,340);
+  var dx=e.clientX-startX;
+  if(Math.abs(dx)>7)dragMoved=true;
+  vel=(e.clientX-lastX)/spacing;lastX=e.clientX;
+  target=startU-dx/spacing;
+});
+function endDrag(){
+  if(!dragging)return;dragging=false;
+  goTo(Math.round(target-vel*2.2));
+  setTimeout(function(){dragMoved=false},60);
+}
+carousel.addEventListener("pointerup",endDrag);
+carousel.addEventListener("pointercancel",endDrag);
+window.addEventListener("resize",layoutCarousel);
+
+/* ---------- Selection -> all sections ---------- */
+function onSelect(i){
+  selected=i;var p=PRODUCTS[i];
+  document.documentElement.style.setProperty("--seal",p.seal);
+  document.documentElement.style.setProperty("--tint",p.tint);
+  $("#sideCounter").innerHTML="Nº <b>"+pad(i+1)+"</b> / 10";
+  $("#homeNo").textContent="Nº "+pad(i+1)+" / 10";
+  $("#homeName").textContent=p.name;
+  $("#homeNotes").textContent=p.notes;
+  /* product hero */
+  var words=p.name.split(" ");
+  $("#pNo").textContent="Nº"+pad(i+1);
+  $("#pTitle1").textContent=words[0].toUpperCase();
+  $("#pTitle2").textContent=words.slice(1).join(" ")||"";
+  $("#pNotesLine").textContent=p.notes.charAt(0)+p.notes.slice(1).toLowerCase();
+  $("#pTag").textContent=p.tag;
+  $("#pDesc").textContent=p.desc;
+  $("#pBadgeNo").textContent=pad(i+1);
+  $("#pNotesList").innerHTML=p.top.concat(p.heart).slice(0,3).join(" <b>✦</b> ");
+  $("#pPrice").textContent=fmt(priceOf(p,size));
+  $("#pBottle").innerHTML=bottleSVG(p);
+  $("#pCounter").textContent="Nº "+pad(i+1)+" / 10";
+  /* polaroids: neighbours */
+  var lane=$("#polaroidLane");lane.innerHTML="";
+  [1,2,3].forEach(function(off,k){
+    var q=PRODUCTS[(i+off)%10];
+    var fig=document.createElement("figure");fig.className="polaroid";
+    fig.style.top=(k*168)+"px";fig.style.right=(k%2?26:64)+"px";
+    fig.style.transform="rotate("+(k%2?-6:7)+"deg)";
+    fig.innerHTML='<div class="ph" style="background:linear-gradient(160deg,'+q.liquid[0]+','+q.liquid[1]+')">'+bottleSVG(q)+'</div>'
+      +'<figcaption><span>Nº '+pad(((i+off)%10)+1)+'<b>'+q.name+'</b></span><span>'+q.gender.toUpperCase()+'</span></figcaption>';
+    lane.appendChild(fig);
+  });
+  /* tunnel + composition */
+  $("#tunnelBottle").innerHTML=bottleSVG(p);
+  buildTunnelWords(p);
+  $("#compBottle").innerHTML=bottleSVG(p);
+  $("#topNotes").innerHTML=p.top.map(function(n){return "<li>"+n+"</li>"}).join("");
+  $("#heartNotes").innerHTML=p.heart.map(function(n){return "<li>"+n+"</li>"}).join("");
+  $("#baseNotes").innerHTML=p.base.map(function(n){return "<li>"+n+"</li>"}).join("");
+  $("#compRingText").textContent=(p.top.concat(p.heart,p.base).join(" · ")+" · ").toUpperCase();
+  /* yours card */
+  var yc=$("#yoursCard");
+  if(yc){
+    yc.querySelector(".card-face").innerHTML='<span class="c-no">Nº '+pad(i+1)+'</span>'+bottleSVG(p)+'<span class="yours-label">YOURS</span>';
+    yc.querySelector("h3").innerHTML=p.name+' <small>wearing now</small>';
+    yc.querySelector("p").textContent=p.notes.charAt(0)+p.notes.slice(1).toLowerCase();
+  }
+  if(window.gsap){
+    gsap.fromTo("#homeName",{y:26,opacity:0},{y:0,opacity:1,duration:.6,ease:"power3.out"});
+    gsap.fromTo("#pBottle",{y:30,opacity:.4},{y:0,opacity:1,duration:.7,ease:"power3.out"});
+  }
+}
+function selectAndShow(i){
+  goTo(i);
+  document.getElementById("product").scrollIntoView({behavior:"smooth"});
+}
+
+/* size + add to bag */
+$$("#sizeBtns button").forEach(function(b){
+  b.addEventListener("click",function(){
+    size=b.dataset.size;
+    $$("#sizeBtns button").forEach(function(x){x.classList.toggle("on",x===b)});
+    $("#pPrice").textContent=fmt(priceOf(PRODUCTS[selected],size));
+  });
+});
+$("#addBag").addEventListener("click",function(){addToCart(selected,size)});
+
+/* ---------- Story words + counters ---------- */
+(function(){
+  var text="Fragrance is more than a scent — it is your identity, your confidence, your personal signature. Premium ingredients, elegant packaging, and a long-lasting impression delivered to every doorstep in Pakistan.";
+  var el=$("#storyText");
+  el.innerHTML=text.split(" ").map(function(w,i){
+    var accent=(w==="identity,"||w==="confidence,"||w==="signature.");
+    return '<span class="w'+(accent?" italic-accent":"")+'" style="transition-delay:'+(i*35)+'ms">'+w+'</span>';
+  }).join(" ");
+})();
+function marqueeFill(id,parts){
+  var chunk=parts.map(function(s){return s+"<b>✦</b>"}).join("");
+  document.getElementById(id).innerHTML=chunk+chunk;
+}
+marqueeFill("storyMarquee",["Long Lasting","Cash on Delivery","Free Delivery Pakistan","Premium Quality","Since 2024"]);
+marqueeFill("otherMarquee",["Ten signature scents","Long lasting","COD — Pakistan","AL-HAVI Parfums","Men · Women · Unisex"]);
+marqueeFill("wornMarquee",["Worn on skin","Campaign Nº1","Rouge & oxblood","AL-HAVI — Pakistan","Signature scent"]);
+
+/* ---------- Other extraits arc ---------- */
+(function(){
+  var track=$("#otherTrack");
+  var yours=document.createElement("button");
+  yours.type="button";yours.className="arc-card yours";yours.id="yoursCard";
+  yours.innerHTML='<div class="card-face"></div><h3></h3><p></p>';
+  yours.addEventListener("click",function(){selectAndShow(selected)});
+  track.appendChild(yours);
+  PRODUCTS.forEach(function(p,i){
+    var c=document.createElement("button");
+    c.type="button";c.className="arc-card";
+    c.innerHTML='<div class="card-face"><span class="c-no">Nº '+pad(i+1)+'</span><span class="c-dot"></span>'+bottleSVG(p)+'</div>'
+      +'<h3>'+p.name+' <small>from '+fmt(p.price)+' · demo</small></h3><p>'+p.notes.charAt(0)+p.notes.slice(1).toLowerCase()+' · '+p.gender+'</p>';
+    c.addEventListener("click",function(){if(!track._moved)selectAndShow(i)});
+    track.appendChild(c);
+  });
+  dragScroll(track);
+})();
+function dragScroll(track){
+  var down=false,sx=0,sl=0;
+  track.addEventListener("pointerdown",function(e){down=true;track._moved=false;sx=e.clientX;sl=track.scrollLeft});
+  track.addEventListener("pointermove",function(e){
+    if(!down)return;
+    var dx=e.clientX-sx;
+    if(Math.abs(dx)>8)track._moved=true;
+    track.scrollLeft=sl-dx;
+  });
+  ["pointerup","pointercancel","pointerleave"].forEach(function(ev){
+    track.addEventListener(ev,function(){down=false;setTimeout(function(){track._moved=false},80)});
+  });
+}
+
+/* ---------- Tunnel ---------- */
+var tunnelWords=[];
+function buildTunnelWords(p){
+  var host=$("#tunnelWords");host.innerHTML="";tunnelWords=[];
+  var words=p.top.concat(p.heart,p.base);
+  var pos=[[8,18],[62,14],[16,72],[66,70],[30,8],[74,42],[4,44],[42,84],[56,86]];
+  words.forEach(function(w,i){
+    var s=document.createElement("span");
+    s.className="t-word"+(i%3===1?" ink":i%3===2?" it":"");
+    s.textContent=w;
+    s.style.left=pos[i%pos.length][0]+"%";
+    s.style.top=pos[i%pos.length][1]+"%";
+    s.style.fontSize="clamp(26px,"+(3.2+(i%4)*1.3)+"vw,74px)";
+    host.appendChild(s);tunnelWords.push(s);
+  });
+  updateTunnel();
+}
+function updateTunnel(){
+  var wrap=$("#tunnelWrap"),r=wrap.getBoundingClientRect();
+  var total=wrap.offsetHeight-window.innerHeight;
+  var prog=total>0?Math.max(0,Math.min(1,-r.top/total)):0;
+  $("#tunnelCount").textContent=String(Math.round(prog*100)).padStart(3,"0");
+  tunnelWords.forEach(function(el,i){
+    /* Har word ka peak section ke ANDAR hai: pehla word section aate hi
+       (prog 0) full saaf, aakhri word prog ~0.88 par peak — bahir nikalne
+       ke baad nahi. Width broad hai taake ek waqt mein 2-3 words saaf dikhein. */
+    var peak=tunnelWords.length>1?(i/(tunnelWords.length-1))*0.88:0;
+    var d=prog-peak;
+    var op=Math.max(0,1-Math.abs(d)/0.30);
+    op=Math.min(1,op*1.35); /* peak ke aas-paas full opacity plateau */
+    var t=Math.max(0,Math.min(1.25,(prog-(peak-0.30))/0.60));
+    var scale=0.60+t*1.15;
+    el.style.transform="scale("+scale.toFixed(3)+") rotate("+((i%2?1:-1)*3)+"deg)";
+    el.style.opacity=op.toFixed(2);
+  });
+  var b=$("#tunnelBottle");
+  b.style.transform="scale("+(0.86+prog*0.3).toFixed(3)+") rotate("+(-4+prog*8).toFixed(2)+"deg)";
+}
+window.addEventListener("scroll",updateTunnel,{passive:true});
+window.addEventListener("resize",updateTunnel,{passive:true});
+
+/* ---------- Composition progress ---------- */
+var stageBlocks=["#topBlock","#heartBlock","#baseBlock"];
+function setStage(s){
+  $$("#cpLabels button").forEach(function(b,j){b.classList.toggle("on",j===s)});
+  $("#cpFill").style.width=((s+1)/3*100)+"%";
+  stageBlocks.forEach(function(id,j){
+    var el=$(id);el.style.opacity=j===s?"1":"0.42";el.style.transition="opacity .5s";
+  });
+}
+$$("#cpLabels button").forEach(function(b){
+  b.addEventListener("click",function(){setStage(parseInt(b.dataset.stage,10))});
+});
+setStage(0);
+
+/* ---------- Worn & wanted ---------- */
+(function(){
+  var cats=["CAMPAIGN","NIGHT","ATELIER","SKIN"];
+  var caps=["Gilded hour","After hours","Atelier light","Morning sheets","Black silk","Last light","Pearl noir","Cypress","The mirror","Signature"];
+  var track=$("#wornTrack");
+  PRODUCTS.forEach(function(p,i){
+    var cat=cats[i%4];
+    var c=document.createElement("div");
+    c.className="worn-card";c.dataset.cat=cat;
+    c.innerHTML='<div class="worn-face" style="background:linear-gradient(165deg,'+p.liquid[1]+','+p.seal+' 78%)">'
+      +bottleSVG(p)
+      +'<div class="worn-cap"><small>'+cat+'</small><b>'+caps[i]+'</b></div></div>';
+    track.appendChild(c);
+  });
+  dragScroll(track);
+  $$("#wornFilters button").forEach(function(b){
+    b.addEventListener("click",function(){
+      $$("#wornFilters button").forEach(function(x){x.classList.toggle("on",x===b)});
+      var f=b.dataset.filter;
+      $$(".worn-card",track).forEach(function(card){
+        card.style.display=(f==="ALL"||card.dataset.cat===f)?"":"none";
+      });
+      track.scrollLeft=0;
+    });
+  });
+})();
+
+/* ---------- FAQ ---------- */
+$$(".faq-item").forEach(function(item){
+  var q=$(".faq-q",item),a=$(".faq-a",item);
+  q.addEventListener("click",function(){
+    var open=item.classList.contains("open");
+    $$(".faq-item").forEach(function(x){x.classList.remove("open");$(".faq-a",x).style.maxHeight="0"});
+    if(!open){item.classList.add("open");a.style.maxHeight=a.scrollHeight+"px";}
+  });
+});
+
+/* ---------- Reveal + counters ---------- */
+var io=new IntersectionObserver(function(entries){
+  entries.forEach(function(en){
+    if(!en.isIntersecting)return;
+    en.target.classList.add("in");
+    $$(".count",en.target.parentNode||document).forEach(runCount);
+    if(en.target.classList.contains("stat"))$$(".count",en.target).forEach(runCount);
+    io.unobserve(en.target);
+  });
+},{threshold:0.18});
+$$(".reveal").forEach(function(el){io.observe(el)});
+io.observe($("#storyText"));
+function runCount(el){
+  if(el._done)return;el._done=true;
+  var end=parseInt(el.dataset.count,10),t0=null;
+  function step(t){
+    if(!t0)t0=t;
+    var p=Math.min(1,(t-t0)/1400);
+    el.textContent=Math.round(end*(1-Math.pow(1-p,3)));
+    if(p<1)requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+/* ---------- Cart + COD checkout ---------- */
+var drawer=$("#cartDrawer"),scrim=$("#cartScrim");
+function openCart(){drawer.classList.add("open");scrim.classList.add("open");renderCart()}
+function closeCart(){drawer.classList.remove("open");scrim.classList.remove("open")}
+$("#bagBtn").addEventListener("click",openCart);
+$("#cartClose").addEventListener("click",closeCart);
+scrim.addEventListener("click",closeCart);
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){closeCart();overlay.classList.remove("open")}});
+function cartCount(){return Object.keys(cart).reduce(function(s,k){return s+cart[k].qty},0)}
+function cartTotal(){return Object.keys(cart).reduce(function(s,k){var it=cart[k];return s+priceOf(PRODUCTS[it.i],it.size)*it.qty},0)}
+function addToCart(i,s){
+  var key=i+"_"+s;
+  if(!cart[key])cart[key]={i:i,size:s,qty:0};
+  cart[key].qty++;
+  $("#bagCount").textContent=cartCount();
+  toast(PRODUCTS[i].name+" ("+s+") bag mein add ho gaya");
+  openCart();
+}
+function renderCart(){
+  var body=$("#cartBody"),keys=Object.keys(cart);
+  $("#bagCount").textContent=cartCount();
+  $("#cartTotal").textContent=fmt(cartTotal());
+  $("#cartFoot").style.display=keys.length?"":"none";
+  if(!keys.length){
+    body.innerHTML='<div class="cart-empty">Bag khaali hai.<br>Apna signature scent chunein.</div>';
+    return;
+  }
+  body.innerHTML="";
+  keys.forEach(function(key){
+    var it=cart[key],p=PRODUCTS[it.i];
+    var row=document.createElement("div");row.className="cart-item";
+    row.innerHTML='<div class="thumb">'+bottleSVG(p)+'</div>'
+      +'<div><h4>'+p.name+'</h4><small>'+it.size+' · '+p.notes+'</small>'
+      +'<div class="qty"><button type="button" data-act="dec" aria-label="Kam karein">−</button><b>'+it.qty+'</b><button type="button" data-act="inc" aria-label="Zyada karein">+</button></div>'
+      +'<button type="button" class="remove-btn" data-act="rm">Remove</button></div>'
+      +'<div class="line-price">'+fmt(priceOf(p,it.size)*it.qty)+'</div>';
+    $$("button",row).forEach(function(b){
+      b.addEventListener("click",function(){
+        if(b.dataset.act==="inc")it.qty++;
+        else if(b.dataset.act==="dec"){it.qty--;if(it.qty<1)delete cart[key];}
+        else delete cart[key];
+        renderCart();
+      });
+    });
+    body.appendChild(row);
+  });
+}
+$("#checkoutForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  if(!Object.keys(cart).length){toast("Pehle bag mein perfume add karein");return;}
+  var fd=new FormData(e.target);
+  var name=String(fd.get("name")||"").trim();
+  var total=fmt(cartTotal());
+  cart={};$("#bagCount").textContent="0";
+  $("#cartFoot").style.display="none";
+  $("#cartBody").innerHTML='<div class="order-success"><div class="tick">✓</div>'
+    +'<h4>Order mil gaya, '+name.split(" ")[0]+'!</h4>'
+    +'<p>Total <b>'+total+'</b> — Cash on Delivery.<br>Free delivery all over Pakistan.<br>Hum jald call/WhatsApp par confirm karein ge.</p></div>';
+  e.target.reset();
+  toast("COD order place ho gaya");
+});
+
+/* ---------- Copy email ---------- */
+$("#copyEmail").addEventListener("click",function(){
+  var email="hello@alhavibrand.com";
+  function done(){toast("Email copy ho gaya: "+email)}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(email).then(done).catch(function(){toast(email)});
+  }else toast(email);
+});
+
+/* ---------- Premium workflow: Lenis smooth scroll + GSAP (subtle motion) ---------- */
+var lenis=null;
+if(window.Lenis&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+  lenis=new Lenis({duration:1.15,smoothWheel:true});
+  var rafLenis=function(t){lenis.raf(t);requestAnimationFrame(rafLenis)};
+  requestAnimationFrame(rafLenis);
+  if(window.ScrollTrigger)lenis.on("scroll",ScrollTrigger.update);
+  $$('a[href^="#"]').forEach(function(a){
+    a.addEventListener("click",function(e){
+      var el=document.querySelector(a.getAttribute("href"));
+      if(el){e.preventDefault();lenis.scrollTo(el,{offset:0,duration:1.4});}
+    });
+  });
+}
+/* ---------- GSAP polish (optional layer) ---------- */
+if(window.gsap&&window.ScrollTrigger){
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.utils.toArray(".other-title,.worn-title,.giant-wordmark").forEach(function(el){
+    gsap.fromTo(el,{y:60,opacity:.25},{y:0,opacity:1,duration:1,ease:"power3.out",
+      scrollTrigger:{trigger:el,start:"top 88%"}});
+  });
+}
+
+/* ---------- Init ---------- */
+onSelect(0);
+layoutCarousel();
+requestAnimationFrame(tick);
+updateTunnel();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AL-HAVI Parfums — Luxury Perfume Store</title>
+<meta name="description" content="AL-HAVI premium long-lasting perfumes for men and women. Cash on Delivery and Free Delivery all over Pakistan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,700;0,9..144,900;1,9..144,400;1,9..144,600;1,9..144,900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#eee4da;--cream2:#f7f0e7;--ink:#2b1416;--ox:#6e1a1e;--accent:#b3261e;--gold:#c9a04e;--muted:#7a655f;--card:#fffaf3;--line:rgba(110,26,30,.16)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
+body{background:var(--cream);color:var(--ink);font-family:Manrope,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--ox);color:var(--cream)}
+img,svg{max-width:100%;display:block}
+*,*:before,*:after{min-width:0}
+body{overflow-x:clip}
+h1,h2,h3,h4,p,span,b{overflow-wrap:break-word}
+button{font-family:inherit;cursor:pointer}
+.wrap{max-width:1240px;margin:0 auto;padding:0 22px}
+.eyebrow{letter-spacing:.32em;text-transform:uppercase;font-size:11px;font-weight:800;color:var(--ox)}
+h2.title{font-family:Fraunces,serif;font-weight:900;font-size:clamp(38px,6vw,72px);line-height:.95;letter-spacing:-.01em}
+h2.title em{color:var(--accent);font-weight:600}
+section{padding:84px 0}
+.reveal{opacity:0;transform:translateY(34px)}
+.no-gsap .reveal{opacity:1;transform:none;transition:opacity .8s,transform .8s}
+.no-gsap .reveal.in{opacity:1;transform:none}
+
+/* header */
+header{position:fixed;inset:0 0 auto 0;z-index:60;background:rgba(238,228,218,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.hbar{display:flex;align-items:center;justify-content:space-between;height:68px;gap:14px}
+.logo{text-align:center;line-height:1;text-decoration:none;color:var(--ink)}
+.logo .mark{font-size:17px;color:var(--ox)}
+.logo b{display:block;font-family:Fraunces,serif;letter-spacing:.34em;font-size:19px;font-weight:700}
+.logo i{font-family:Fraunces,serif;color:var(--ox);font-size:13px}
+nav.menu{display:flex;gap:26px}
+nav.menu a{color:var(--ink);text-decoration:none;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+nav.menu a:hover{color:var(--accent)}
+.hright{display:flex;align-items:center;gap:10px}
+.pillbtn{border:1px solid var(--line);background:transparent;border-radius:999px;padding:10px 18px;font-size:11px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--ink)}
+.bagbtn{position:relative;width:44px;height:44px;border-radius:50%;border:0;background:var(--ox);color:#fff;font-size:17px}
+.bagbtn .badge{position:absolute;top:-4px;right:-4px;background:var(--ink);color:#fff;border-radius:999px;min-width:20px;height:20px;font-size:11px;font-weight:800;display:grid;place-items:center;padding:0 5px}
+.burger{display:none}
+
+/* hero */
+.hero{padding:118px 0 40px;position:relative;background:radial-gradient(900px 520px at 78% 30%,rgba(201,160,78,.28),transparent 60%),radial-gradient(700px 500px at 8% 90%,rgba(179,38,30,.10),transparent 60%),var(--cream)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center}
+.hero h1{font-family:Fraunces,serif;font-size:clamp(52px,8.4vw,112px);line-height:.92;font-weight:900}
+.hero h1 em{color:var(--accent);font-weight:600}
+.personality{font-family:Fraunces,serif;font-style:italic;font-size:clamp(20px,2.6vw,28px);color:var(--ox);margin:18px 0 8px}
+.sub{color:var(--muted);max-width:520px;line-height:1.65;font-size:16px}
+.badges{display:flex;flex-wrap:wrap;gap:9px;margin:22px 0}
+.badges span{border:1px solid var(--line);background:rgba(255,250,243,.7);border-radius:999px;padding:8px 14px;font-size:12px;font-weight:700}
+.badges b{color:var(--ox)}
+.priceline{display:flex;align-items:baseline;gap:14px;margin:6px 0 4px;flex-wrap:wrap}
+.price{font-family:Fraunces,serif;font-size:42px;font-weight:900}
+.oldprice{color:var(--muted);text-decoration:line-through;font-size:19px}
+.save{background:var(--accent);color:#fff;border-radius:999px;padding:5px 12px;font-size:12px;font-weight:800}
+.demonote{font-size:11px;color:var(--muted);letter-spacing:.06em}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.btn{border:0;border-radius:999px;padding:17px 32px;font-size:13px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;transition:transform .25s,background .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn-ox{background:var(--ox);color:#fff}
+.btn-ox:hover{background:var(--accent)}
+.btn-ghost{background:transparent;border:1px solid var(--ox);color:var(--ox)}
+.stage{position:relative;min-height:560px;display:grid;place-items:center}
+.seal{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(520px,100%);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 42%,#7d2226,var(--ox) 62%,#4d1013);box-shadow:0 40px 80px rgba(77,16,19,.35);display:grid;place-items:center}
+.seal:before{content:"";position:absolute;inset:18px;border:1px solid rgba(201,160,78,.65);border-radius:50%}
+.seal:after{content:"";position:absolute;inset:44px;border:1px dashed rgba(201,160,78,.45);border-radius:50%}
+.seal .ringtext{position:absolute;inset:0;animation:spin 46s linear infinite}
+.seal .ringtext text{fill:#e8c98a;font-size:15.5px;letter-spacing:5px;font-family:Manrope;font-weight:700;text-transform:uppercase}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero-photo{position:relative;z-index:2;width:min(440px,100%);aspect-ratio:4/4.6;object-fit:cover;object-position:center 62%;border-radius:220px 220px 28px 28px;border:6px solid #fffaf3;outline:1px solid rgba(201,160,78,.7);box-shadow:0 44px 80px rgba(77,16,19,.35);animation:floaty 5s ease-in-out infinite;transition:opacity .35s}
+.hero-photo.swap{opacity:.25}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-14px) rotate(1deg)}}
+.draghint{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);white-space:nowrap;z-index:3}
+
+/* selector */
+.selector{padding:26px 0 10px}
+.sel-row{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:26px}
+.sel-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 12px 15px;text-align:center;transition:transform .25s,border-color .25s,box-shadow .25s}
+.sel-card:hover{transform:translateY(-5px)}
+.sel-card.active{border-color:var(--ox);box-shadow:0 18px 36px rgba(110,26,30,.18)}
+.sel-card .mini{display:block}.sel-card .mini img{width:100%;height:118px;object-fit:cover;object-position:center 62%;border-radius:14px}
+.sel-card h3{font-family:Fraunces,serif;font-size:17px;margin-top:8px}
+.sel-card p{font-size:11px;color:var(--muted);letter-spacing:.14em;text-transform:uppercase;margin-top:3px}
+.sel-card .p{font-weight:800;color:var(--ox);margin-top:7px;font-size:14px}
+
+/* meters */
+.meters{background:linear-gradient(180deg,var(--cream),var(--cream2))}
+.meter-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:38px}
+.mcard{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:30px}
+.mcard h3{font-family:Fraunces,serif;font-size:27px}
+.mcard .big{font-family:Fraunces,serif;font-size:54px;font-weight:900;color:var(--ox);line-height:1;margin:12px 0 4px}
+.mcard p{color:var(--muted);line-height:1.6;font-size:15px}
+.bar{height:12px;border-radius:999px;background:#e7d8c8;overflow:hidden;margin:18px 0 8px}
+.bar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--gold),var(--accent),var(--ox));transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+.bar-labels{display:flex;justify-content:space-between;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.intensity-card{grid-column:1/-1;background:var(--ink);color:var(--cream);border:0}
+.intensity-card p{color:#d8c4b8}
+.intensity-card .bar{background:rgba(238,228,218,.16)}
+.intensity-card .bar-labels{color:#cbb3a6}
+.intensity-word{font-family:Fraunces,serif;font-style:italic;font-size:30px;color:var(--gold)}
+
+/* notes */
+.notes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:38px}
+.note-card{border-radius:26px;padding:32px 28px;min-height:250px;position:relative;overflow:hidden}
+.note-card.top{background:#f3e3cf}.note-card.heart{background:#efd2c8}.note-card.base{background:var(--ox);color:var(--cream)}
+.note-card .num{font-family:Fraunces,serif;font-style:italic;font-size:19px;color:var(--accent)}
+.note-card.base .num{color:var(--gold)}
+.note-card h3{font-family:Fraunces,serif;font-size:32px;margin:6px 0 4px}
+.note-card .when{font-size:11px;letter-spacing:.24em;text-transform:uppercase;font-weight:800;opacity:.65}
+.note-card ul{list-style:none;margin-top:20px;display:grid;gap:10px}
+.note-card li{font-family:Fraunces,serif;font-style:italic;font-size:22px;border-bottom:1px solid rgba(110,26,30,.14);padding-bottom:9px}
+.note-card.base li{border-color:rgba(238,228,218,.2)}
+
+/* buy box */
+.buybox{background:var(--ink);color:var(--cream);border-radius:36px;padding:clamp(28px,5vw,56px);display:grid;grid-template-columns:1fr 1fr;gap:44px}
+.buybox h2{font-family:Fraunces,serif;font-size:clamp(36px,5vw,58px);line-height:1;font-weight:900}
+.buybox h2 em{color:var(--gold)}
+.buybox .lead{color:#d8c4b8;line-height:1.65;margin-top:14px}
+.opt-label{font-size:11px;letter-spacing:.3em;text-transform:uppercase;font-weight:800;color:var(--gold);margin:26px 0 12px}
+.size-row{display:flex;gap:10px;flex-wrap:wrap}
+.size-btn{border:1px solid rgba(238,228,218,.3);background:transparent;color:var(--cream);border-radius:999px;padding:12px 20px;font-weight:800;font-size:14px}
+.size-btn small{display:block;font-size:11px;opacity:.65;font-weight:600;margin-top:2px}
+.size-btn.active{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+.bundle{display:grid;gap:12px}
+.bundle-card{display:flex;align-items:center;gap:16px;text-align:left;width:100%;border:1px solid rgba(238,228,218,.28);background:rgba(238,228,218,.05);color:var(--cream);border-radius:20px;padding:18px 20px;transition:border-color .25s,background .25s}
+.bundle-card.active{border-color:var(--gold);background:rgba(201,160,78,.14)}
+.bundle-card .radio{width:22px;height:22px;border-radius:50%;border:2px solid var(--gold);flex:none;display:grid;place-items:center}
+.bundle-card.active .radio:after{content:"";width:11px;height:11px;border-radius:50%;background:var(--gold)}
+.bundle-card h4{font-family:Fraunces,serif;font-size:20px}
+.bundle-card p{font-size:13px;color:#d8c4b8;margin-top:2px}
+.bundle-card .bp{margin-left:auto;text-align:right;flex:none}
+.bundle-card .bp b{font-size:19px}
+.bundle-card .bp s{display:block;color:#b99f92;font-size:13px}
+.bundle-card .off{background:var(--accent);color:#fff;font-size:11px;font-weight:800;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.total-line{display:flex;justify-content:space-between;align-items:baseline;border-top:1px dashed rgba(238,228,218,.3);margin-top:24px;padding-top:18px}
+.total-line .t{font-family:Fraunces,serif;font-size:38px;font-weight:900;color:var(--gold)}
+.buybox .btn-ox{background:var(--accent);width:100%;margin-top:16px}
+.trust{display:flex;gap:18px;flex-wrap:wrap;margin-top:16px;font-size:13px;color:#d8c4b8}
+
+/* how to use */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:38px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px 24px}
+.step .n{font-family:Fraunces,serif;font-style:italic;font-size:40px;color:var(--accent);line-height:1}
+.step h3{font-family:Fraunces,serif;font-size:22px;margin:12px 0 8px}
+.step p{color:var(--muted);line-height:1.6;font-size:14.5px}
+
+/* reviews */
+.reviews{background:linear-gradient(180deg,var(--cream2),var(--cream))}
+.rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:38px}
+.rev{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:30px}
+.stars{color:var(--gold);letter-spacing:4px;font-size:17px}
+.rev p{font-family:Fraunces,serif;font-style:italic;font-size:20px;line-height:1.45;margin:16px 0 20px}
+.rev .who{display:flex;align-items:center;gap:12px}
+.avatar{width:46px;height:46px;border-radius:50%;background:var(--ox);color:var(--cream);display:grid;place-items:center;font-family:Fraunces,serif;font-weight:900}
+.rev .who b{display:block}.rev .who span{font-size:12px;color:var(--muted)}
+.verified{color:#2e7d32;font-weight:800;font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+
+/* recommendations */
+.rec-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:38px}
+.rec{border-radius:26px;padding:30px;color:var(--cream);position:relative;overflow:hidden;min-height:330px;display:flex;flex-direction:column}
+.rec .mini{margin-bottom:14px}.rec .mini img{width:100%;height:190px;object-fit:cover;object-position:center 62%;border-radius:18px;border:3px solid rgba(255,250,243,.85)}
+.rec h3{font-family:Fraunces,serif;font-size:29px}
+.rec p{opacity:.85;line-height:1.55;font-size:14.5px;margin:8px 0 16px}
+.rec .row{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.rec .rp{font-family:Fraunces,serif;font-size:24px;font-weight:900}
+.rec button{background:var(--cream);color:var(--ink);border:0;border-radius:999px;padding:12px 22px;font-weight:800;font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+
+/* faq */
+.faq{max-width:840px;margin:38px auto 0}
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-q{width:100%;background:none;border:0;text-align:left;padding:24px 4px;display:flex;justify-content:space-between;gap:18px;font-family:Fraunces,serif;font-size:22px;font-weight:600;color:var(--ink)}
+.faq-q span{color:var(--accent);transition:transform .3s}
+.faq-item.open .faq-q span{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .45s ease}
+.faq-a p{padding:0 4px 24px;color:var(--muted);line-height:1.7;max-width:680px}
+
+/* footer */
+footer{background:var(--ox);color:var(--cream);padding:70px 0 34px;overflow:hidden}
+.giant{font-family:Fraunces,serif;font-weight:900;font-size:clamp(64px,14.5vw,210px);line-height:.9;letter-spacing:.04em;text-align:center;white-space:nowrap;color:transparent;-webkit-text-stroke:1.5px rgba(238,228,218,.75)}
+.foot-grid{display:flex;justify-content:space-between;gap:26px;flex-wrap:wrap;margin-top:44px;font-size:14px;color:#e5cfc2;line-height:1.8}
+.foot-grid b{color:#fff;letter-spacing:.2em;text-transform:uppercase;font-size:11px}
+.wa{position:fixed;right:20px;bottom:20px;z-index:55;width:58px;height:58px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;font-size:27px;text-decoration:none;box-shadow:0 14px 30px rgba(0,0,0,.25)}
+
+/* cart */
+.overlay{position:fixed;inset:0;background:rgba(43,20,22,.55);backdrop-filter:blur(4px);z-index:70;opacity:0;pointer-events:none;transition:opacity .35s}
+.overlay.show{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100dvh;width:min(440px,94vw);background:var(--cream2);z-index:80;transform:translateX(105%);transition:transform .45s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;box-shadow:-24px 0 60px rgba(43,20,22,.3)}
+.drawer.open{transform:none}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;padding:22px 24px;border-bottom:1px solid var(--line)}
+.drawer-head h3{font-family:Fraunces,serif;font-size:27px}
+.xbtn{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:none;font-size:17px}
+.drawer-body{flex:1;overflow-y:auto;padding:20px 24px}
+.cart-item{display:flex;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px}
+.cart-item .dot{width:56px;height:68px;border-radius:12px;flex:none;object-fit:cover;object-position:center 62%}
+.cart-item h4{font-family:Fraunces,serif;font-size:18px}
+.cart-item p{font-size:12.5px;color:var(--muted);line-height:1.55}
+.qty{display:flex;align-items:center;gap:10px;margin-top:8px}
+.qty button{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:#fff;font-weight:800}
+.remove{background:none;border:0;color:var(--accent);font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.empty{text-align:center;color:var(--muted);padding:44px 10px;line-height:1.7}
+.drawer-foot{border-top:1px solid var(--line);padding:20px 24px}
+.drawer-foot .line{display:flex;justify-content:space-between;margin-bottom:8px;font-size:14.5px}
+.drawer-foot .grand{font-family:Fraunces,serif;font-size:26px;font-weight:900}
+.cod-form{display:grid;gap:11px;margin-top:16px}
+.cod-form input,.cod-form textarea{width:100%;border:1px solid var(--line);background:#fff;border-radius:14px;padding:14px 16px;font-family:inherit;font-size:15px;color:var(--ink)}
+.success{display:none;text-align:center;padding:34px 8px}
+.success .tick{width:74px;height:74px;margin:0 auto 18px;border-radius:50%;background:#2e7d32;color:#fff;display:grid;place-items:center;font-size:34px}
+.success h4{font-family:Fraunces,serif;font-size:27px;margin-bottom:8px}
+.success p{color:var(--muted);line-height:1.65}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,90px);background:var(--ink);color:var(--cream);padding:14px 24px;border-radius:999px;font-weight:700;font-size:14px;z-index:90;transition:transform .4s;box-shadow:0 18px 40px rgba(0,0,0,.3);max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+.marquee{background:var(--ox);color:var(--cream);overflow:hidden;padding:15px 0;transform:rotate(-1.2deg) scale(1.02)}
+.marquee-track{display:flex;gap:44px;white-space:nowrap;font-family:Fraunces,serif;font-style:italic;font-size:20px;animation:mq 26s linear infinite;width:max-content}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+@media(max-width:980px){
+  nav.menu{display:none}.burger{display:block}
+  .hero-grid{grid-template-columns:1fr}
+  .stage{min-height:0;order:-1;margin-top:6px}
+  .sel-row{grid-template-columns:repeat(3,1fr)}
+  .meter-grid,.buybox{grid-template-columns:1fr}
+  .notes-grid,.rev-grid,.rec-grid{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  section{padding:60px 0}
+}
+@media(max-width:560px){
+  .wrap{padding:0 16px}
+  section{padding:48px 0}
+  h2.title{font-size:36px;line-height:1.02}
+  .eyebrow{letter-spacing:.2em;font-size:10px}
+  .hbar{height:62px;gap:8px}
+  .logo b{font-size:15px;letter-spacing:.24em}.logo i{font-size:11px}.pillbtn{display:none}
+  .bagbtn{width:42px;height:42px;flex:none}
+  .burger{display:block;padding:9px 13px}
+  .hero{padding:88px 0 34px}
+  .hero h1{font-size:48px}
+  .personality{font-size:20px}
+  .sub{font-size:15px}
+  .badges{gap:7px}.badges span{font-size:11px;padding:7px 10px}
+  .price{font-size:34px}.oldprice{font-size:16px}
+  .cta-row{flex-direction:column}.cta-row .btn{width:100%;text-align:center;padding:16px 18px}
+  .stage{min-height:0;width:100%}
+  .seal{width:min(340px,100%)}
+  .hero-photo{width:min(330px,100%);border-width:4px}
+  .draghint{display:none}
+  .marquee{transform:none}
+  .sel-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .sel-card{padding:10px 8px 12px;border-radius:16px}
+  .sel-card .mini img{height:104px}
+  .sel-card h3{font-size:15px}.sel-card p{font-size:9.5px;letter-spacing:.08em}
+  .meter-grid{gap:14px;margin-top:26px}
+  .mcard{padding:22px 18px;border-radius:20px}
+  .mcard h3{font-size:23px}.mcard .big{font-size:40px}.mcard p{font-size:14px}
+  .intensity-word{font-size:24px}
+  .bar-labels{font-size:8.5px;letter-spacing:.06em;gap:6px}
+  .bar-labels span:nth-child(2){text-align:center}.bar-labels span:last-child{text-align:right}
+  .notes-grid{gap:14px;margin-top:26px}
+  .note-card{padding:24px 20px;min-height:0;border-radius:20px}
+  .note-card h3{font-size:27px}.note-card li{font-size:19px}
+  .buybox{padding:24px 18px;border-radius:24px;gap:26px}
+  .buybox h2{font-size:36px}
+  .size-row{gap:8px}.size-btn{flex:1 1 42%;padding:11px 8px;font-size:13px}
+  .bundle-card{gap:10px;padding:14px 12px;border-radius:16px}
+  .bundle-card h4{font-size:17px}.bundle-card p{font-size:12px}
+  .bundle-card .bp b{font-size:15px}.bundle-card .bp s{font-size:11px}
+  .bundle-card .off{font-size:10px;padding:3px 7px}
+  .total-line .t{font-size:30px}
+  .trust{gap:10px;font-size:12px}
+  .steps{grid-template-columns:1fr;gap:12px;margin-top:26px}
+  .step{padding:22px 20px}
+  .rev-grid,.rec-grid{gap:14px;margin-top:26px}
+  .rev{padding:24px 20px}.rev p{font-size:18px}
+  .rec{padding:20px;min-height:0}.rec .mini img{height:210px}
+  .rec h3{font-size:26px}
+  .faq-q{font-size:18px;padding:20px 2px;gap:12px}
+  .giant{font-size:15.5vw}
+  .foot-grid{flex-direction:column;gap:18px;margin-top:30px}
+  footer{padding:52px 0 92px}
+  .wa{right:14px;bottom:14px;width:52px;height:52px}
+  .drawer{width:100vw;max-width:100vw}
+  .drawer-head,.drawer-body,.drawer-foot{padding-left:16px;padding-right:16px}
+  .toast{width:calc(100vw - 28px);max-width:calc(100vw - 28px);bottom:78px;border-radius:20px}
+}
+@media(max-width:380px){
+  .wrap{padding:0 13px}
+  .hero h1{font-size:42px}
+  h2.title{font-size:32px}
+  .sel-card .mini img{height:92px}
+  .bundle-card .off{display:none}
+  .price{font-size:31px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap hbar">
+    <button class="pillbtn burger" id="burger">Menu</button>
+    <nav class="menu">
+      <a href="#collection">Collection</a><a href="#performance">Performance</a><a href="#notes">Notes</a><a href="#reviews">Reviews</a>
+    </nav>
+    <a class="logo" href="#top"><span class="mark">◆</span><b>AL-HAVI</b><i>Parfums</i></a>
+    <div class="hright">
+      <a class="pillbtn" href="#buy" style="text-decoration:none">Shop Now</a>
+      <button class="bagbtn" id="openCart" aria-label="Open bag">👜<span class="badge" id="bagCount">0</span></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<!-- HERO -->
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow" id="heroEyebrow">Collection Nº1 — Woody Oriental · For Men</p>
+      <h1 id="heroName">Royal<br><em>Elegance</em></h1>
+      <p class="personality" id="heroPersonality">“Warm hands, long roads — the scent of quiet power.”</p>
+      <p class="sub" id="heroSub">Premium long-lasting perfume, crafted for presence. You cannot smell it through the screen — so this page will tell you exactly how it wears, how long it lasts, and how far it travels.</p>
+      <div class="badges">
+        <span><b>COD</b> Cash on Delivery</span><span><b>Free</b> Delivery Pakistan</span><span id="concBadge"><b>Extrait</b> de Parfum</span><span><b>500+</b> Happy Customers</span>
+      </div>
+      <div class="priceline">
+        <span class="price" id="heroPrice">Rs 4,999</span>
+        <span class="oldprice" id="heroOld">Rs 6,499</span>
+        <span class="save" id="heroSave">Save 23%</span>
+      </div>
+      <p class="demonote">Demo prices — asal prices client confirm karega.</p>
+      <div class="cta-row">
+        <button class="btn btn-ox" id="heroAdd">Add to Bag</button>
+        <a class="btn btn-ghost" href="#buy" style="text-decoration:none">Bundle &amp; Save</a>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="seal" aria-hidden="true">
+        <svg class="ringtext" viewBox="0 0 500 500"><defs><path id="circ" d="M250,250 m-205,0 a205,205 0 1,1 410,0 a205,205 0 1,1 -410,0"/></defs>
+        <text><textPath href="#circ">AL-HAVI · Signature Scent · Long Lasting · Pakistan · AL-HAVI · Signature Scent ·</textPath></text></svg>
+      </div>
+      <img class="hero-photo" id="heroPhoto" src="bottles/royal-elegance.jpg" alt="AL-HAVI Royal Elegance perfume bottle">
+      <p class="draghint">AL-HAVI · Original Bottle</p>
+    </div>
+  </div>
+</div>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-track" id="mq"></div></div>
+
+<!-- SELECTOR -->
+<section class="selector" id="collection">
+  <div class="wrap">
+    <p class="eyebrow reveal">The Collection</p>
+    <h2 class="title reveal">Choose your <em>signature</em></h2>
+    <div class="sel-row" id="selRow"></div>
+  </div>
+</section>
+
+<!-- PERFORMANCE -->
+<section class="meters" id="performance">
+  <div class="wrap">
+    <p class="eyebrow reveal">Performance — No Confusion</p>
+    <h2 class="title reveal">How long, how <em>far?</em></h2>
+    <div class="meter-grid">
+      <div class="mcard intensity-card reveal">
+        <h3>Scent Intensity</h3>
+        <p>Halki roz-marra wali khushboo hai, ya tez jo kamre mein ghusne se pehle aa jaye? <span class="intensity-word" id="intensityWord">Intense</span></p>
+        <div class="bar"><i id="intensityBar"></i></div>
+        <div class="bar-labels"><span>Subtle · Everyday</span><span>Moderate</span><span>Intense · Bold</span></div>
+      </div>
+      <div class="mcard reveal">
+        <h3>Longevity</h3>
+        <div class="big" id="longevityBig">8–10 hrs</div>
+        <p id="longevityText">Subah spray karo, shaam tak khushboo saath rahegi — skin par bhi, kapron par us se bhi zyada.</p>
+        <div class="bar"><i id="longevityBar"></i></div>
+        <div class="bar-labels"><span>2 hrs</span><span>6 hrs</span><span>12+ hrs</span></div>
+      </div>
+      <div class="mcard reveal">
+        <h3>Projection</h3>
+        <div class="big" id="projectionBig">Strong</div>
+        <p id="projectionText">Khushboo aap se aage chalti hai — log qareeb aane se pehle mehsoos kar lete hain.</p>
+        <div class="bar"><i id="projectionBar"></i></div>
+        <div class="bar-labels"><span>Close to skin</span><span>Arm's length</span><span>Room-filling</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NOTES -->
+<section id="notes">
+  <div class="wrap">
+    <p class="eyebrow reveal">The Composition</p>
+    <h2 class="title reveal">Three movements,<br><em>one signature.</em></h2>
+    <div class="notes-grid">
+      <div class="note-card top reveal"><p class="num">I.</p><h3>Top Notes</h3><p class="when">First 15 minutes</p><ul id="topNotes"></ul></div>
+      <div class="note-card heart reveal"><p class="num">II.</p><h3>Heart Notes</h3><p class="when">1 – 3 hours</p><ul id="heartNotes"></ul></div>
+      <div class="note-card base reveal"><p class="num">III.</p><h3>Base Notes</h3><p class="when">4 – 12 hours · Dry down</p><ul id="baseNotes"></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- BUY BOX -->
+<section id="buy" style="padding-top:10px">
+  <div class="wrap">
+    <div class="buybox reveal">
+      <div>
+        <p class="eyebrow" style="color:var(--gold)">Bundle &amp; Save</p>
+        <h2>More bottles,<br><em>more saved.</em></h2>
+        <p class="lead">Ek bottle apne liye, doosri gift ke liye — quantity barhao, price khud kam ho jayega. Cash on Delivery aur Free Delivery poore Pakistan mein.</p>
+        <p class="opt-label">1 · Choose Size</p>
+        <div class="size-row" id="sizeRow"></div>
+        <div class="trust"><span>✓ COD Available</span><span>✓ Free Delivery</span><span>✓ 2–4 din delivery</span><span>✓ Sealed original pack</span></div>
+      </div>
+      <div>
+        <p class="opt-label" style="margin-top:4px">2 · Choose Bundle — <span id="bundleFor">Royal Elegance</span></p>
+        <div class="bundle" id="bundleBox"></div>
+        <div class="total-line"><span>Total (demo price)</span><span class="t" id="buyTotal">Rs 4,999</span></div>
+        <button class="btn btn-ox" id="buyAdd">Add Bundle to Bag</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW TO USE -->
+<section style="padding-top:20px">
+  <div class="wrap">
+    <p class="eyebrow reveal">The Ritual</p>
+    <h2 class="title reveal">Where to <em>spray</em></h2>
+    <div class="steps">
+      <div class="step reveal"><p class="n">01</p><h3>Gardan ke sides</h3><p>2 spray gardan ke dono taraf — garmi se khushboo poora din uthti rehti hai.</p></div>
+      <div class="step reveal"><p class="n">02</p><h3>Kalai par</h3><p>1 spray har kalai par. Ragarhna nahi — ragadne se top notes toot jate hain.</p></div>
+      <div class="step reveal"><p class="n">03</p><h3>Kapron par halka</h3><p>Door se 1–2 spray kapron par — longevity sab se zyada yahin milti hai.</p></div>
+      <div class="step reveal"><p class="n">04</p><h3>Bas itna hi</h3><p>Kul 4–5 spray kaafi hain. Zyada spray se khushboo tez nahi, bhari ho jati hai.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="wrap">
+    <p class="eyebrow reveal">Worn &amp; Wanted</p>
+    <h2 class="title reveal">500+ customers,<br><em>one verdict.</em></h2>
+    <div class="rev-grid">
+      <div class="rev reveal"><p class="stars">★★★★★</p><p>“Fragrance bohot long lasting hai, pura din fresh feel aata hai. Highly recommended!”</p><div class="who"><span class="avatar">A</span><div><b>Ali Khan</b><span>Lahore · </span><span class="verified">Verified</span></div></div></div>
+      <div class="rev reveal"><p class="stars">★★★★★</p><p>“Packaging aur quality dono premium level ki hain. Bilkul luxury brand feel aati hai.”</p><div class="who"><span class="avatar">U</span><div><b>Usman Raza</b><span>Karachi · </span><span class="verified">Verified</span></div></div></div>
+      <div class="rev reveal"><p class="stars">★★★★★</p><p>“Royal Elegance mera favorite ban gaya hai. Smell classy aur unique hai.”</p><div class="who"><span class="avatar">A</span><div><b>Ahmed Bilal</b><span>Islamabad · </span><span class="verified">Verified</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- RECOMMENDATIONS -->
+<section>
+  <div class="wrap">
+    <p class="eyebrow reveal">Complete the Ritual</p>
+    <h2 class="title reveal">Pairs <em>beautifully</em> with</h2>
+    <div class="rec-grid" id="recGrid"></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section style="padding-top:10px">
+  <div class="wrap">
+    <p class="eyebrow reveal" style="text-align:center">Questions</p>
+    <h2 class="title reveal" style="text-align:center">Before you <em>order</em></h2>
+    <div class="faq" id="faq"></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="giant">AL-HAVI</div>
+    <div class="foot-grid">
+      <div><b>AL-HAVI Parfums</b><br>Premium long-lasting perfumes<br>for men &amp; women, since 2024.</div>
+      <div><b>Shop</b><br>Collection<br>Bundle &amp; Save<br>Sample / Tester</div>
+      <div><b>Delivery</b><br>Cash on Delivery<br>Free Delivery — Pakistan<br>2–4 working days</div>
+      <div><b>Contact</b><br>WhatsApp par order karein<br>Demo website — asal number<br>client confirm karega.</div>
+    </div>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/923000000000" target="_blank" rel="noopener" aria-label="WhatsApp order">✆</a>
+
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="Shopping bag">
+  <div class="drawer-head"><h3>Your Bag</h3><button class="xbtn" id="closeCart">✕</button></div>
+  <div class="drawer-body">
+    <div id="cartItems"></div>
+    <div class="success" id="successBox">
+      <div class="tick">✓</div>
+      <h4>Order mil gaya!</h4>
+      <p>Shukriya. Cash on Delivery par aap ka order confirm karne ke liye hum WhatsApp par rabta karein ge. (Demo order)</p>
+    </div>
+  </div>
+  <div class="drawer-foot" id="drawerFoot">
+    <div class="line"><span>Subtotal</span><b id="subTotal">Rs 0</b></div>
+    <div class="line"><span>Delivery</span><b style="color:#2e7d32">FREE</b></div>
+    <div class="line grand"><span>Total</span><span id="grandTotal">Rs 0</span></div>
+    <form class="cod-form" id="codForm">
+      <input required name="name" placeholder="Poora naam" autocomplete="name">
+      <input required name="phone" placeholder="Mobile / WhatsApp number" autocomplete="tel" inputmode="tel">
+      <input required name="city" placeholder="Sheher" autocomplete="address-level2">
+      <textarea required name="address" rows="2" placeholder="Poora address"></textarea>
+      <button class="btn btn-ox" type="submit" style="width:100%">Order Karein — COD</button>
+    </form>
+  </div>
+</aside>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+"use strict";
+const PERFUMES=[
+{id:"royal",img:"bottles/royal-elegance.jpg",name:"Royal Elegance",family:"Woody Oriental",who:"For Men",occasion:"Night · Formal",conc:"Extrait de Parfum",personality:"“Warm hands, long roads — the scent of quiet power.”",price:4999,old:6499,color:"#8a4a1d",deep:"#5d2c0e",intensity:86,intensityWord:"Intense",longevity:"8–10 hrs",longevityPct:84,longevityText:"Subah spray karo, shaam tak khushboo saath rahegi — skin par bhi, kapron par us se bhi zyada.",projection:"Strong",projectionPct:82,projectionText:"Khushboo aap se aage chalti hai — log qareeb aane se pehle mehsoos kar lete hain.",top:["Black Tea","Bergamot","Cardamom"],heart:["Leather","Iris","Birch"],base:["Amber","Patchouli","Musk"]},
+{id:"blush",img:"bottles/blush-aura.jpg",name:"Blush Aura",family:"Floral Musk",who:"For Women",occasion:"Day · Everyday",conc:"Eau de Parfum",personality:"“Soft petals on warm skin — compliments, guaranteed.”",price:4499,old:5799,color:"#c46a7d",deep:"#8e3a4e",intensity:54,intensityWord:"Moderate",longevity:"6–8 hrs",longevityPct:66,longevityText:"Poora din halki, saaf khushboo — office aur roz ke istemal ke liye perfect.",projection:"Moderate",projectionPct:56,projectionText:"Qareeb aane par mehsoos hoti hai — naram, classy, kabhi bhari nahi.",top:["Pink Pepper","Pear","Mandarin"],heart:["Rose","Peony","Jasmine"],base:["White Musk","Sandalwood","Vanilla"]},
+{id:"noir",img:"bottles/noir-intense.jpg",name:"Noir Intense",family:"Dark Oriental",who:"For Men",occasion:"Night · Bold",conc:"Extrait de Parfum",personality:"“After dark. Leather, smoke and a room that turns.”",price:5499,old:6999,color:"#3a2320",deep:"#1d100e",intensity:95,intensityWord:"Very Intense",longevity:"10–12 hrs",longevityPct:95,longevityText:"Ek dafa spray, agle din kapron par bhi khushboo milegi. Sab se zyada lasting.",projection:"Room-filling",projectionPct:96,projectionText:"Poora kamra mehsoos karta hai. Sirf 2–3 spray kaafi hain.",top:["Saffron","Black Pepper"],heart:["Oud","Leather","Rose"],base:["Amber","Patchouli","Benzoin"]},
+{id:"golden",img:"bottles/golden-hour.jpg",name:"Golden Hour",family:"Warm Amber",who:"Unisex",occasion:"Evening · Date",conc:"Eau de Parfum",personality:"“Bottled sunlight — honeyed, warm, unforgettable.”",price:4799,old:6199,color:"#c98a2d",deep:"#8a5a12",intensity:72,intensityWord:"Warm & Rich",longevity:"7–9 hrs",longevityPct:76,longevityText:"Shaam ki dawat se raat tak — garam, meethi khushboo jo chipki rehti hai.",projection:"Strong",projectionPct:74,projectionText:"Arm's length se aage tak jati hai, meethi aur garam trail chhorti hai.",top:["Orange Blossom","Mandarin","Ginger"],heart:["Honey","Labdanum","Cinnamon"],base:["Vanilla","Benzoin","Sandalwood"]},
+{id:"velvet",img:"bottles/velvet-oud.jpg",name:"Velvet Oud",family:"Woody Oud",who:"Unisex",occasion:"Formal · Winter",conc:"Extrait de Parfum",personality:"“Deep oud wrapped in velvet — pure majesty.”",price:5999,old:7499,color:"#5e2f16",deep:"#381a09",intensity:90,intensityWord:"Intense",longevity:"10–12 hrs",longevityPct:92,longevityText:"Oud ki taqat — subah se raat, aur kapron par dinon tak.",projection:"Strong",projectionPct:88,projectionText:"Gehri, shandar khushboo jo peeche trail chhor jati hai.",top:["Cardamom","Saffron"],heart:["Oud","Rose","Patchouli"],base:["Amber","Musk","Cedarwood"]},
+{id:"musk",img:"bottles/white-musk.jpg",name:"White Musk",family:"Clean Musk",who:"Unisex",occasion:"Day · Everyday",conc:"Eau de Parfum",personality:"“Clean skin, soft musk — quiet, pure, close.”",price:4199,old:5299,color:"#9a8f7d",deep:"#5d5344",intensity:46,intensityWord:"Subtle & Clean",longevity:"6–8 hrs",longevityPct:64,longevityText:"Saaf, naram khushboo poora din — kapron par khaas tor par dair tak rehti hai.",projection:"Close to Skin",projectionPct:42,projectionText:"Sirf qareeb walon ko mehsoos hoti hai — saaf, halki, office-friendly.",top:["Aldehydes","Bergamot"],heart:["White Flowers","Iris"],base:["White Musk","Sandalwood","Amber"]}
+];
+const SIZES=[{id:"sample",label:"Sample 2ml",mult:null,flat:499},{id:"30",label:"30ml",mult:.7},{id:"50",label:"50ml",mult:1},{id:"100",label:"100ml",mult:1.7}];
+const BUNDLES=[{qty:1,off:0,label:"1 Bottle",note:"Pehli dafa try karne ke liye"},{qty:2,off:15,label:"2 Bottles",note:"Ek apne liye, ek gift — sab se zyada bikta hai"},{qty:3,off:25,label:"3 Bottles",note:"Poora collection — sab se zyada bachat"}];
+let current=PERFUMES[0],curSize=SIZES[2],curBundle=BUNDLES[0],cart=[];
+const $=id=>document.getElementById(id);
+const rs=n=>"Rs "+Math.round(n).toLocaleString("en-PK");
+const unitPrice=()=>curSize.flat?curSize.flat:current.price*curSize.mult;
+const bundleTotal=()=>unitPrice()*curBundle.qty*(1-curBundle.off/100);
+function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),2600)}
+
+/* marquee */
+(()=>{const items=["Long Lasting ✦","Cash on Delivery ✦","Free Delivery Pakistan ✦","500+ Happy Customers ✦","20+ Fragrances ✦","AL-HAVI Parfums ✦"];const half=items.concat(items).map(s=>`<span>${s}</span>`).join("");$("mq").innerHTML=half+half})();
+
+/* selector cards */
+function miniBottle(p){return `<img src="${p.img}" alt="AL-HAVI ${p.name} perfume bottle" loading="lazy">`}
+$("selRow").innerHTML=PERFUMES.map(p=>`<button class="sel-card${p===current?" active":""}" data-id="${p.id}"><span class="mini">${miniBottle(p)}</span><h3>${p.name}</h3><p>${p.family}</p><p class="p">${rs(p.price)}</p></button>`).join("");
+document.querySelectorAll(".sel-card").forEach(c=>c.addEventListener("click",()=>selectPerfume(c.dataset.id,true)));
+
+/* sizes + bundles */
+function renderSizes(){$("sizeRow").innerHTML=SIZES.map(s=>`<button class="size-btn${s===curSize?" active":""}" data-size="${s.id}">${s.label}<small>${rs(s.flat?s.flat:current.price*s.mult)}</small></button>`).join("");
+document.querySelectorAll(".size-btn").forEach(b=>b.addEventListener("click",()=>{curSize=SIZES.find(s=>s.id===b.dataset.size);renderSizes();renderBundles();updateHeroPrice()}))}
+function renderBundles(){$("bundleBox").innerHTML=BUNDLES.map((b,i)=>{const full=unitPrice()*b.qty,total=full*(1-b.off/100);return `<button class="bundle-card${b===curBundle?" active":""}" data-b="${i}"><span class="radio"></span><span><h4>${b.label}</h4><p>${b.note}</p></span>${b.off?`<span class="off">-${b.off}%</span>`:""}<span class="bp"><b>${rs(total)}</b>${b.off?`<s>${rs(full)}</s>`:""}</span></button>`}).join("");
+document.querySelectorAll(".bundle-card").forEach(c=>c.addEventListener("click",()=>{curBundle=BUNDLES[+c.dataset.b];renderBundles()}));
+$("buyTotal").textContent=rs(bundleTotal());$("bundleFor").textContent=current.name+" · "+curSize.label}
+function updateHeroPrice(){const p=unitPrice(),old=curSize.flat?799:current.old*curSize.mult;$("heroPrice").textContent=rs(p);$("heroOld").textContent=rs(old);$("heroSave").textContent="Save "+Math.round((1-p/old)*100)+"%"}
+
+/* recommendations */
+function renderRecs(){const others=PERFUMES.filter(p=>p!==current).slice(0,3);
+$("recGrid").innerHTML=others.map(p=>`<div class="rec" style="background:linear-gradient(160deg,${p.color},${p.deep})"><div class="mini">${miniBottle(p)}</div><h3>${p.name}</h3><p>${p.personality}<br>${p.family} · ${p.longevity}</p><div class="row"><span class="rp">${rs(p.price)}</span><button data-rec="${p.id}">Add +</button></div></div>`).join("");
+document.querySelectorAll("[data-rec]").forEach(b=>b.addEventListener("click",()=>{const p=PERFUMES.find(x=>x.id===b.dataset.rec);addToCart(p,SIZES[2],BUNDLES[0])}))}
+
+/* faq */
+const FAQS=[["Perfume kitni der chalega?","Har perfume ki longevity upar saaf likhi hai — zyada tar 6 se 12 ghante skin par, kapron par us se zyada. Gardan aur kapron par spray karne se sab se zyada lasting milti hai."],
+["Delivery kitne din mein hogi, charges kya hain?","Poore Pakistan mein Free Delivery hai, aam tor par 2–4 working days. Cash on Delivery available hai — paisay parcel milne par dein."],
+["Sample / tester mil sakta hai?","Ji haan, size selector mein 2ml Sample option hai. Pehle sample try karein, pasand aaye to bari bottle bundle discount ke saath lein."],
+["Kapron par daagh to nahi parega?","Door se halka spray karein, kapron par daagh nahi parta. Safed kapron par qareeb se zyada spray na karein."],
+["Return ya exchange ho sakta hai?","Sealed pack mein koi masla ho to WhatsApp par rabta karein, hum exchange kar dein ge. Khula hua perfume hygiene ki wajah se wapas nahi hota."]];
+$("faq").innerHTML=FAQS.map(f=>`<div class="faq-item"><button class="faq-q">${f[0]}<span>+</span></button><div class="faq-a"><p>${f[1]}</p></div></div>`).join("");
+document.querySelectorAll(".faq-item").forEach(item=>{const q=item.querySelector(".faq-q"),a=item.querySelector(".faq-a");q.addEventListener("click",()=>{const open=item.classList.contains("open");document.querySelectorAll(".faq-item.open").forEach(o=>{o.classList.remove("open");o.querySelector(".faq-a").style.maxHeight="0"});if(!open){item.classList.add("open");a.style.maxHeight=a.scrollHeight+"px"}})});
+
+/* select perfume */
+function selectPerfume(id,scroll){
+  current=PERFUMES.find(p=>p.id===id)||PERFUMES[0];
+  document.querySelectorAll(".sel-card").forEach(c=>c.classList.toggle("active",c.dataset.id===id));
+  const parts=current.name.split(" ");
+  $("heroName").innerHTML=parts.slice(0,-1).join(" ")+"<br><em>"+parts[parts.length-1]+"</em>";
+  $("heroEyebrow").textContent="Collection Nº1 — "+current.family+" · "+current.who+" · "+current.occasion;
+  $("heroPersonality").textContent=current.personality;
+  $("concBadge").innerHTML="<b>"+current.conc.split(" ")[0]+"</b> "+current.conc.split(" ").slice(1).join(" ");
+  $("intensityWord").textContent=current.intensityWord;
+  $("intensityBar").style.width=current.intensity+"%";
+  $("longevityBig").textContent=current.longevity;$("longevityText").textContent=current.longevityText;$("longevityBar").style.width=current.longevityPct+"%";
+  $("projectionBig").textContent=current.projection;$("projectionText").textContent=current.projectionText;$("projectionBar").style.width=current.projectionPct+"%";
+  $("topNotes").innerHTML=current.top.map(n=>`<li>${n}</li>`).join("");
+  $("heartNotes").innerHTML=current.heart.map(n=>`<li>${n}</li>`).join("");
+  $("baseNotes").innerHTML=current.base.map(n=>`<li>${n}</li>`).join("");
+  const hp=$("heroPhoto");hp.classList.add("swap");
+  const pre=new Image();pre.onload=()=>{hp.src=current.img;hp.alt="AL-HAVI "+current.name+" perfume bottle";hp.classList.remove("swap")};pre.src=current.img;
+  updateHeroPrice();renderSizes();renderBundles();renderRecs();
+  if(scroll)window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* cart */
+function addToCart(p,size,bundle){
+  const unit=size.flat?size.flat:p.price*size.mult;
+  const total=unit*bundle.qty*(1-bundle.off/100);
+  const key=p.id+"|"+size.id+"|"+bundle.qty;
+  const found=cart.find(i=>i.key===key);
+  if(found)found.count++;else cart.push({key,p,size,bundle,total,count:1});
+  renderCart();toast(p.name+" ("+size.label+(bundle.qty>1?" × "+bundle.qty+" bottles":"")+") bag mein add ho gaya");
+}
+function renderCart(){
+  const count=cart.reduce((a,i)=>a+i.count,0);
+  $("bagCount").textContent=count;
+  $("cartItems").innerHTML=cart.length?cart.map((i,idx)=>`<div class="cart-item"><img class="dot" src="${i.p.img}" alt="AL-HAVI ${i.p.name}"><div style="flex:1"><h4>${i.p.name}</h4><p>${i.size.label}${i.bundle.qty>1?" · Bundle of "+i.bundle.qty+" (-"+i.bundle.off+"%)":""}<br><b style="color:var(--ox)">${rs(i.total*i.count)}</b></p><div class="qty"><button data-dec="${idx}">−</button><b>${i.count}</b><button data-inc="${idx}">+</button><button class="remove" data-rem="${idx}">Remove</button></div></div></div>`).join("")
+  :`<div class="empty">Bag khaali hai.<br>Apni signature khushboo chunein aur Add to Bag karein.</div>`;
+  const sub=cart.reduce((a,i)=>a+i.total*i.count,0);
+  $("subTotal").textContent=rs(sub);$("grandTotal").textContent=rs(sub);
+  document.querySelectorAll("[data-inc]").forEach(b=>b.onclick=()=>{cart[+b.dataset.inc].count++;renderCart()});
+  document.querySelectorAll("[data-dec]").forEach(b=>b.onclick=()=>{const i=cart[+b.dataset.dec];i.count--;if(i.count<1)cart.splice(+b.dataset.dec,1);renderCart()});
+  document.querySelectorAll("[data-rem]").forEach(b=>b.onclick=()=>{cart.splice(+b.dataset.rem,1);renderCart()});
+}
+function openDrawer(){$("drawer").classList.add("open");$("overlay").classList.add("show");document.body.style.overflow="hidden"}
+function closeDrawer(){$("drawer").classList.remove("open");$("overlay").classList.remove("show");document.body.style.overflow=""}
+$("openCart").onclick=openDrawer;$("closeCart").onclick=closeDrawer;$("overlay").onclick=closeDrawer;
+$("heroAdd").onclick=()=>{addToCart(current,curSize,BUNDLES[0]);openDrawer()};
+$("buyAdd").onclick=()=>{addToCart(current,curSize,curBundle);openDrawer()};
+$("burger").onclick=()=>document.getElementById("collection").scrollIntoView({behavior:"smooth"});
+$("codForm").addEventListener("submit",e=>{e.preventDefault();
+  if(!cart.length){toast("Pehle bag mein perfume add karein");return}
+  $("cartItems").style.display="none";$("drawerFoot").style.display="none";$("successBox").style.display="block";
+  cart=[];$("bagCount").textContent="0";
+  setTimeout(()=>{closeDrawer();setTimeout(()=>{$("cartItems").style.display="";$("drawerFoot").style.display="";$("successBox").style.display="none";renderCart()},500)},3400);
+});
+
+/* scroll reveals */
+if(window.gsap&&window.ScrollTrigger){gsap.registerPlugin(ScrollTrigger);
+  gsap.utils.toArray(".reveal").forEach(el=>gsap.to(el,{opacity:1,y:0,duration:1,ease:"power3.out",scrollTrigger:{trigger:el,start:"top 88%"}}));
+}else{document.body.classList.add("no-gsap");
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add("in")}),{threshold:.12});
+  document.querySelectorAll(".reveal").forEach(el=>io.observe(el))}
+
+selectPerfume("royal",false);renderCart();
+</script>
+</body>
+</html>
