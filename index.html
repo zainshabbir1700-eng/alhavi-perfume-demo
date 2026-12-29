@@ -287,17 +287,17 @@ section{position:relative}
 .p-bottle{width:min(33vh,275px);aspect-ratio:.64;animation:none}
 .p-bottle svg,.tunnel-bottle svg,.comp-bottle svg,.arc-card.yours .card-face>svg{opacity:0}
 .tunnel-bottle{width:min(29vh,238px);aspect-ratio:.64}
-.comp-bottle{width:44%;aspect-ratio:.64}
+.comp-bottle{width:50%;aspect-ratio:.64}
 #story .wrap{position:relative}
 .story-text{max-width:min(1060px,calc(100% - 250px))}
 .stats{padding-right:250px}
 #storyDock{position:absolute;right:34px;top:118px;width:205px;aspect-ratio:.64}
-#yoursDock{position:absolute;left:50%;top:47%;transform:translate(-50%,-50%);width:150px;aspect-ratio:.64}
-#wornDock{width:104px;aspect-ratio:.64;align-self:center}
+#yoursDock{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);width:168px;aspect-ratio:.64}
+#wornDock{width:118px;aspect-ratio:.64;align-self:center}
 #reviews .wrap{position:relative}
-#reviews .sec-title{max-width:calc(100% - 155px)}
-#reviewsDock{position:absolute;right:34px;top:104px;width:112px;aspect-ratio:.64}
-#contactDock{width:138px;height:216px;margin:24px auto 2px}
+#reviews .sec-title{max-width:calc(100% - 168px)}
+#reviewsDock{position:absolute;right:34px;top:96px;width:124px;aspect-ratio:.64}
+#contactDock{width:150px;height:234px;margin:24px auto 2px}
 #travelBottle{position:fixed;left:0;top:0;width:260px;aspect-ratio:.64;z-index:85;pointer-events:none;will-change:transform;opacity:0;transition:opacity .5s ease}
 #travelBottle.ready{opacity:1}
 #travelBottle .tb-shadow{position:absolute;left:12%;right:12%;bottom:-3.5%;height:7%;border-radius:50%;background:radial-gradient(ellipse at center,rgba(43,20,22,.42),rgba(43,20,22,0) 68%);filter:blur(5px)}
@@ -317,12 +317,12 @@ body.travel-failed .p-bottle svg,body.travel-failed .tunnel-bottle svg,body.trav
   .p-bottle{width:min(29vh,200px)}
   .story-text{max-width:calc(100% - 104px)} .stats{padding-right:0}
   #storyDock{width:86px;right:16px;top:96px}
-  #yoursDock{width:118px}
+  #yoursDock{width:132px}
   .tunnel-bottle{width:min(26vh,182px)}
-  #wornDock{width:72px}
-  #reviews .sec-title{max-width:calc(100% - 98px)}
-  #reviewsDock{width:76px;right:18px;top:94px}
-  #contactDock{width:104px;height:164px}
+  #wornDock{width:82px}
+  #reviews .sec-title{max-width:calc(100% - 108px)}
+  #reviewsDock{width:84px;right:18px;top:88px}
+  #contactDock{width:112px;height:175px}
 }
 /* Responsive */
 @media(max-width:1020px){
@@ -481,7 +481,7 @@ body.travel-failed .p-bottle svg,body.travel-failed .tunnel-bottle svg,body.trav
           </div>
         </div>
         <div class="buy-row">
-          <div class="price"><span id="pPrice">Rs 3,499</span><small>Demo price</small></div>
+          <div class="price"><span id="pPrice">Rs 4,999</span><small>Demo price</small></div>
           <div class="size-btns" id="sizeBtns">
             <button type="button" data-size="50ml" class="on">50ml</button>
             <button type="button" data-size="100ml">100ml</button>
@@ -719,7 +719,7 @@ var pad=function(n){return (n<10?"0":"")+n};
 
 /* ---------- Data: 10 perfumes ---------- */
 var PRODUCTS=[
- {name:"Royal Elegance",notes:"WOODY — AMBER",gender:"Men",price:3499,shape:"round",cap:"sphere",liquid:["#e8a04c","#9a4a12"],seal:"#5a1418",tint:"#f0e4d4",labelDark:false,tag:"Warm hands, long roads.",desc:"Saddle-warm amber and polished woods — a classy, unique signature that stays from morning meetings to late evenings.",top:["Black tea","Bergamot","Juniper"],heart:["Leather","Birch","Iris"],base:["Amber","Patchouli","Musk"]},
+ {name:"Royal Elegance",notes:"WOODY — AMBER",gender:"Men",price:4999,shape:"round",cap:"sphere",liquid:["#e8a04c","#9a4a12"],seal:"#5a1418",tint:"#f0e4d4",labelDark:false,tag:"Warm hands, long roads.",desc:"Saddle-warm amber and polished woods — a classy, unique signature that stays from morning meetings to late evenings.",top:["Black tea","Bergamot","Juniper"],heart:["Leather","Birch","Iris"],base:["Amber","Patchouli","Musk"]},
  {name:"Blush Aura",notes:"FLORAL — MUSK",gender:"Women",price:3299,shape:"tall",cap:"cylinder",liquid:["#f3c6c0","#c96a72"],seal:"#7c2a30",tint:"#f4e6dd",labelDark:false,tag:"Soft light on skin.",desc:"A smooth, attractive blush of rose and clean musk — the scent that quietly collects compliments all day.",top:["Pink pepper","Pear","Bergamot"],heart:["Rose","Peony","Jasmine"],base:["White musk","Sandalwood","Vanilla"]},
  {name:"Noir Intense",notes:"LEATHER — SMOKY",gender:"Men",price:3799,shape:"square",cap:"blackcube",liquid:["#8a3b2e","#33120f"],seal:"#2b1416",tint:"#ece0d2",labelDark:true,tag:"After dark, unmistakable.",desc:"Smoked leather, dark spices and a deep woody trail — bold, premium and made for the night.",top:["Cardamom","Black pepper","Grapefruit"],heart:["Leather","Iris","Clove"],base:["Oud","Vetiver","Amber"]},
  {name:"Golden Hour",notes:"CITRUS — VANILLA",gender:"Unisex",price:3199,shape:"flask",cap:"goldcube",liquid:["#f6cf7d","#d18a1f"],seal:"#6e3a14",tint:"#f3ead6",labelDark:false,tag:"Sunset, bottled.",desc:"Bright citrus melting into warm vanilla and amber — fresh at first spray, golden for hours.",top:["Sicilian lemon","Mandarin","Neroli"],heart:["Orange blossom","Jasmine","Honey"],base:["Vanilla","Amber","Tonka"]},
@@ -1113,7 +1113,7 @@ carousel.addEventListener("pointercancel",endDrag);
 window.addEventListener("resize",layoutCarousel);
 
 /* ---------- Travelling bottle: asal photo (cutout), selected perfume ke hisab se ---------- */
-var TRAVEL_PHOTOS=["royal-elegance","blush-aura","noir-intense","golden-hour","velvet-oud","white-musk","golden-hour","blush-aura","white-musk","velvet-oud"]
+var TRAVEL_PHOTOS=["royal-elegance","blush-aura","noir-intense","golden-hour","velvet-oud","citrus-veil","amber-dusk","midnight-rose","white-musk","sandal-cream"]
   .map(function(n){return "bottles/cutout/"+n+".webp"});
 TRAVEL_PHOTOS.filter(function(v,i,a){return a.indexOf(v)===i}).forEach(function(src){var im=new Image();im.src=src;});
 var travelFront=$("#travelBottle .tb-front"),travelBack=$("#travelBottle .tb-back"),travelReflect=$("#travelBottle .tb-reflect"),travelSrc="";
@@ -1469,16 +1469,18 @@ if(window.gsap&&window.ScrollTrigger){
 (function(){
   var el=$("#travelBottle");
   var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* Dock par bottle bilkul seedhi (rot 0) frame ke exact centre mein baithegi;
+     tilt sirf safar (transit) ke darmiyan aayega. */
   var poses=[
-    {id:"homeDock",rot:-2},
-    {id:"pBottle",rot:2},
-    {id:"storyDock",rot:-5},
+    {id:"homeDock",rot:0},
+    {id:"pBottle",rot:0},
+    {id:"storyDock",rot:0},
     {id:"yoursDock",rot:0},
-    {id:"tunnelBottle",rot:-4,tunnel:"start"},
-    {id:"tunnelBottle",rot:4,tunnel:"end",grow:1.16},
+    {id:"tunnelBottle",rot:0,tunnel:"start"},
+    {id:"tunnelBottle",rot:0,tunnel:"end",grow:1.16},
     {id:"compBottle",rot:0},
-    {id:"wornDock",rot:5},
-    {id:"reviewsDock",rot:-4},
+    {id:"wornDock",rot:0},
+    {id:"reviewsDock",rot:0},
     {id:"contactDock",rot:0}
   ];
   var keys=[],lean=0,leanTarget=0,lastY=window.scrollY||0;
@@ -1498,7 +1500,7 @@ if(window.gsap&&window.ScrollTrigger){
       else if(cfg.tunnel==="start"){k.scroll=tTop;k.y=vh/2;k.x=window.innerWidth/2;}
       else if(cfg.tunnel==="end"){k.scroll=tTop+tunnel.offsetHeight-vh;k.y=vh/2;k.x=window.innerWidth/2;}
       else if(cfg.id==="contactDock"){k.scroll=maxScroll;k.y=c.y-maxScroll;}
-      else{k.scroll=c.y-vh*0.52;k.y=vh*0.52;}
+      else{k.scroll=c.y-vh*0.5;k.y=vh*0.5;}
       return k;
     }).filter(Boolean);
     for(var i=1;i<keys.length;i++){
@@ -1519,24 +1521,28 @@ if(window.gsap&&window.ScrollTrigger){
       for(var i=0;i<keys.length-1;i++){
         if(y>=keys[i].scroll&&y<=keys[i+1].scroll){
           a=keys[i];b=keys[i+1];
-          t=smooth((y-a.scroll)/Math.max(1,b.scroll-a.scroll));
+          /* Settle zone: pehle 20% bottle purane frame mein exact baithi rehti hai,
+             beech mein safar karti hai, aakhri 20% naye frame mein adjust hokar lag jati hai. */
+          var raw=(y-a.scroll)/Math.max(1,b.scroll-a.scroll);
+          t=smooth(Math.max(0,Math.min(1,(raw-0.20)/0.60)));
           break;
         }
       }
     }
-    var arc=reduced?0:Math.sin(Math.PI*t);
+    var arc=reduced?0:Math.sin(Math.PI*t); /* t=0 ya 1 (dock par) arc=0: koi float/tilt nahi */
     var x=a.x+(b.x-a.x)*t+arc*Math.sign(b.x-a.x||1)*26;
     var yy=a.y+(b.y-a.y)*t-arc*20;
     var w=a.w+(b.w-a.w)*t;
     var rot=a.rot+(b.rot-a.rot)*t+arc*5;
     if(!reduced){
       lean+=(leanTarget-lean)*0.08;leanTarget*=0.90;
-      yy+=Math.sin(performance.now()/900)*3.5; /* halka float, dock se zyada door nahi */
+      yy+=arc*Math.sin(performance.now()/900)*3.5; /* float sirf safar mein, frame mein exact fit */
     }
     x=Math.max(w*0.32,Math.min(vw-w*0.32,x));
-    el.style.transform="translate(-50%,-50%) translate("+x.toFixed(1)+"px,"+yy.toFixed(1)+"px) rotate("+(rot+lean).toFixed(2)+"deg) skewX("+(-lean*0.35).toFixed(2)+"deg) scale("+(w/260).toFixed(4)+")";
+    el.style.transform="translate(-50%,-50%) translate("+x.toFixed(1)+"px,"+yy.toFixed(1)+"px) rotate("+(rot+lean*arc).toFixed(2)+"deg) skewX("+(-lean*arc*0.35).toFixed(2)+"deg) scale("+(w/260).toFixed(4)+")";
   }
   measure();render();
+  [400,1200,2500].forEach(function(ms){setTimeout(function(){measure();render();},ms);});
   window.addEventListener("resize",function(){measure();render();},{passive:true});
   window.addEventListener("load",function(){measure();render();});
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){measure();render();});
