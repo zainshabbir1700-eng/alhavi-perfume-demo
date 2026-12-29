@@ -19,25 +19,17 @@ button{font-family:var(--sans);cursor:pointer;background:none;border:none;color:
 a{color:inherit;text-decoration:none}
 .caps{font-size:11px;letter-spacing:.28em;text-transform:uppercase;font-weight:700}
 .italic-accent{font-family:var(--serif);font-style:italic;color:var(--accent);font-weight:600}
-/* Preloader — asal photo bottle: gol ghoome, cap khule, nozzle press, spray, reveal */
+/* Preloader — asal product photo arch frame mein, cap-off photo crossfade, bareek spray, reveal */
 #preloader{position:fixed;inset:0;z-index:200;background:#eee4da;overflow:hidden;transition:opacity .9s ease,visibility .9s;cursor:pointer}
 #preloader.done{opacity:0;visibility:hidden;pointer-events:none}
 #introCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:4;pointer-events:none}
-#introStage{position:absolute;inset:0;z-index:2;perspective:1100px;pointer-events:none}
-#introBottle{position:absolute;left:50%;top:50%;width:min(38vw,192px);aspect-ratio:604/1474;transform:translate(-50%,-50%);transform-style:preserve-3d;will-change:transform}
-.intro-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;transform-style:preserve-3d}
-.intro-face.back{transform:rotateY(180deg)}
-.intro-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;user-select:none;-webkit-user-drag:none;filter:drop-shadow(0 22px 20px rgba(90,35,10,.28))}
-.intro-face:after{content:"";position:absolute;z-index:2;left:9%;right:9%;top:25%;bottom:2%;border-radius:18px;background:linear-gradient(105deg,transparent 18%,rgba(255,255,255,.20) 38%,transparent 55%);mix-blend-mode:screen;pointer-events:none}
-.intro-body{position:absolute;inset:0;z-index:1;clip-path:inset(23.6% 0 0 0)}
-.intro-cap{position:absolute;inset:0;z-index:3;clip-path:inset(0 0 74.6% 0);will-change:transform;transform-origin:50% 12%}
-.intro-nozzle{position:absolute;z-index:2;left:50%;top:16.5%;width:21%;height:8.5%;transform:translateX(-50%);will-change:transform}
-.intro-nozzle:before{content:"";position:absolute;left:50%;bottom:-38%;width:38%;height:52%;transform:translateX(-50%);background:linear-gradient(90deg,#b98a3e,#f3d58b 45%,#a9782f);border-radius:2px}
-.intro-actuator{position:absolute;inset:0;border-radius:7% 7% 4% 4%;background:linear-gradient(90deg,#9c6d27 0%,#d9ae55 28%,#f7df9d 48%,#c99a42 72%,#8f6424 100%);box-shadow:inset 0 5px 7px rgba(255,255,255,.45),inset 0 -7px 9px rgba(90,55,10,.28)}
-.intro-actuator:after{content:"";position:absolute;left:50%;top:34%;width:15%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:#2b1608;box-shadow:inset 0 1px 2px #000}
-#introShadow{position:absolute;left:50%;top:calc(50% + 238px);width:min(48vw,280px);height:42px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(ellipse,rgba(90,20,24,.34),rgba(90,20,24,0) 68%);filter:blur(3px)}
-@media (max-width:680px){#introBottle{width:min(42vw,158px);top:50%}#introShadow{top:calc(50% + min(52vw,196px));width:min(56vw,220px)}}
-@media (max-height:620px){#introBottle{width:min(32vw,132px);top:50%}#introShadow{top:calc(50% + 166px)}}
+#introStage{position:absolute;inset:0;z-index:2;perspective:1200px;pointer-events:none}
+#introBottle{position:absolute;left:50%;top:50%;width:min(76vw,calc(56vh*.5625),340px);aspect-ratio:1152/2048;transform:translate(-50%,-50%);will-change:transform}
+.intro-frame{position:absolute;inset:0;overflow:hidden;border-radius:999px 999px 28px 28px;border:1px solid rgba(201,160,78,.45);background:#f3e7d7;box-shadow:0 34px 60px rgba(90,35,10,.30),0 10px 22px rgba(90,35,10,.18)}
+.intro-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;user-select:none;-webkit-user-drag:none;will-change:opacity,transform}
+#introCapOff{opacity:0}
+.intro-frame:after{content:"";position:absolute;inset:0;z-index:3;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.13) 45%,transparent 60%);mix-blend-mode:screen;pointer-events:none}
+@media (max-height:620px){#introBottle{width:min(70vw,calc(52vh*.5625),280px)}}
 #mistVeil{position:absolute;inset:0;z-index:5;pointer-events:none;opacity:0;transition:opacity 1s ease;background:radial-gradient(ellipse at 50% 42%,rgba(246,238,228,.97) 0%,rgba(238,228,218,.98) 55%,#eee4da 100%)}
 #mistVeil.on{opacity:1}
 #preloader .pl-logo{position:absolute;top:26px;left:50%;transform:translateX(-50%);z-index:6;text-align:center;color:var(--oxblood);line-height:1;pointer-events:none;transition:opacity .6s ease}
@@ -407,17 +399,10 @@ body.travel-failed .p-bottle .bottle-art,body.travel-failed .tunnel-bottle .bott
 
 <div id="preloader" aria-label="AL-HAVI intro">
   <div id="introStage" aria-hidden="true">
-    <div id="introShadow"></div>
     <div id="introBottle">
-      <div class="intro-face front">
-        <div class="intro-body"><img class="intro-photo" src="bottles/cutout/royal-elegance-intro.webp" alt=""></div>
-        <div class="intro-nozzle"><div class="intro-actuator"></div></div>
-        <div class="intro-cap"><img class="intro-photo" src="bottles/cutout/royal-elegance-intro.webp" alt=""></div>
-      </div>
-      <div class="intro-face back">
-        <div class="intro-body"><img class="intro-photo" src="bottles/cutout/royal-elegance-intro.webp" alt=""></div>
-        <div class="intro-nozzle"><div class="intro-actuator"></div></div>
-        <div class="intro-cap"><img class="intro-photo" src="bottles/cutout/royal-elegance-intro.webp" alt=""></div>
+      <div class="intro-frame">
+        <img id="introCapOn" src="bottles/royal-elegance-intro.jpg" alt="" fetchpriority="high">
+        <img id="introCapOff" src="bottles/royal-elegance-intro-capoff.jpg" alt="" fetchpriority="high">
       </div>
     </div>
   </div>
@@ -833,11 +818,11 @@ var selected=0,size="50ml",cart={};
 function priceOf(p,s){return s==="100ml"?Math.round(p.price*1.6/100)*100-1:p.price}
 function toast(msg){var t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove("show")},2600)}
 
-/* ---------- Preloader: asal photo bottle gol ghoome -> cap khule -> nozzle press -> spray -> home ---------- */
+/* ---------- Preloader: asal product photo -> cap-off photo crossfade -> bareek spray -> home ---------- */
 var pre=$("#preloader");
 (function(){
   var veil=$("#mistVeil"),canvas=$("#introCanvas"),bottle=$("#introBottle");
-  var caps=$$(".intro-cap",pre),nozzles=$$(".intro-nozzle",pre);
+  var capOn=$("#introCapOn"),capOff=$("#introCapOff");
   var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var phase="run",raf=0,t0=performance.now(),tSkip=0;
   document.documentElement.style.overflow="hidden";
@@ -858,7 +843,8 @@ var pre=$("#preloader");
   setTimeout(closePre,9500); /* failsafe, kabhi atke na */
   if(reduced){ setTimeout(reveal,350); return; }
 
-  /* Spray canvas: bareek qatre + halki mist, nozzle hole se bahir ki taraf */
+  /* Spray canvas: asal perfume jaisi bareek mist, nozzle hole se upar-bahir ki taraf.
+     Particles chhote (max ~0.9px radius), sunehray gole bilkul nahi. */
   var ctx=canvas.getContext("2d"),W=0,H=0,dpr=1,particles=[],mist=[];
   function resize(){
     dpr=Math.min(window.devicePixelRatio||1,2);
@@ -867,79 +853,76 @@ var pre=$("#preloader");
     ctx.setTransform(dpr,0,0,dpr,0,0);
   }
   resize();window.addEventListener("resize",resize);
-  var mobile=window.innerWidth<680,N=mobile?1100:2100,i;
+  var mobile=window.innerWidth<680,N=mobile?900:1600,i;
   for(i=0;i<N;i++){
-    var a=Math.random()*Math.PI*2,spread=Math.pow(Math.random(),1.55);
-    particles.push({a:a,sp:spread,delay:Math.random()*.42,size:.35+Math.random()*.85,
-      gold:Math.random()<.16,drift:(Math.random()-.5)*36});
+    /* angle upar ki taraf cone mein: -90deg ke aas paas +-70deg */
+    var a=-Math.PI/2+(Math.random()-.5)*2.45,spread=Math.pow(Math.random(),1.35);
+    particles.push({a:a,sp:spread,delay:Math.random()*.38,size:.30+Math.random()*.60,
+      drift:(Math.random()-.5)*22});
   }
-  for(i=0;i<(mobile?42:72);i++){
-    var ma=Math.random()*Math.PI*2;
-    mist.push({a:ma,sp:Math.pow(Math.random(),1.4),delay:Math.random()*.55,
-      grow:46+Math.random()*82});
+  for(i=0;i<(mobile?36:60);i++){
+    var ma=-Math.PI/2+(Math.random()-.5)*2.2;
+    mist.push({a:ma,sp:Math.pow(Math.random(),1.3),delay:Math.random()*.5,
+      grow:34+Math.random()*58});
   }
   function clamp01(v){return Math.max(0,Math.min(1,v))}
   function easeInOut(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
   function easeOut(t){return 1-Math.pow(1-t,3)}
 
-  /* Timeline: 0.3-2.3 gol spin, 2.5-3.4 cap, 3.55 press, 3.72 spray, 4.85 reveal.
-     Bottle body har step par DOM mein visible hai; sirf cap alag clip hissa hai. */
+  /* Timeline: 0.2-2.0 photo halka turn/scale, 2.2-3.0 cap-off photo crossfade
+     (ek hi cap, phir nozzle), 3.15 press dip, 3.3 spray, 4.6 reveal. */
   function tick(now){
     if(phase==="done")return;
     raf=requestAnimationFrame(tick);
     var t=(now-t0)/1000+tSkip;
 
-    var spin=easeInOut(clamp01((t-.3)/2.0));
-    var bob=Math.sin(Math.min(t,2.6)*2.2)*7*(1-spin*.6);
-    var sway=Math.sin(spin*Math.PI*2)*26,tilt=Math.sin(spin*Math.PI*2)*1.4;
-    bottle.style.transform="translate(-50%,calc(-50% + "+bob.toFixed(2)+"px)) rotateY("+sway.toFixed(2)+"deg) rotateZ("+tilt.toFixed(2)+"deg)";
+    var turn=easeInOut(clamp01((t-.2)/1.8));
+    var sway=Math.sin(turn*Math.PI*2)*10;
+    var bob=Math.sin(Math.min(t,2.4)*2.0)*5*(1-turn*.7);
+    var scale=.985+.03*easeInOut(clamp01((t-.2)/2.0));
+    var pressT=clamp01((t-3.15)/.18);
+    var pressY=Math.sin(pressT*Math.PI)*3;
+    bottle.style.transform="translate(-50%,calc(-50% + "+(bob+pressY).toFixed(2)+"px)) rotateY("+sway.toFixed(2)+"deg) scale("+scale.toFixed(4)+")";
 
-    var capT=easeInOut(clamp01((t-2.5)/.9));
-    var lift=easeOut(clamp01((t-2.5)/.45));
-    var capX=capT*64,capY=-(lift*15)+capT*4,capR=-capT*14;
-    caps.forEach(function(cap){
-      cap.style.transform="translate("+capX.toFixed(2)+"%,"+capY.toFixed(2)+"%) rotate("+capR.toFixed(2)+"deg)";
-    });
-
-    var pressT=clamp01((t-3.55)/.18);
-    var pressY=Math.sin(pressT*Math.PI)*8;
-    nozzles.forEach(function(nozzle){
-      nozzle.style.transform="translateX(-50%) translateY("+pressY.toFixed(2)+"px)";
-    });
+    var capT=easeInOut(clamp01((t-2.2)/.8));
+    capOn.style.opacity=(1-capT).toFixed(3);
+    capOff.style.opacity=capT.toFixed(3);
+    capOff.style.transform="scale("+(1.02-.02*capT).toFixed(4)+")";
 
     ctx.clearRect(0,0,W,H);
-    if(t>=3.72){
-      var st=t-3.72,rect=bottle.getBoundingClientRect();
-      var ox=rect.left+rect.width/2,oy=rect.top+rect.height*.205;
-      var fade=st>1.25?Math.max(0,1-(st-1.25)/.7):1;
+    if(t>=3.3){
+      var st=t-3.3,rect=bottle.getBoundingClientRect();
+      /* nozzle hole photo ke 50% x, 23.7% y par hai */
+      var ox=rect.left+rect.width/2,oy=rect.top+rect.height*.237;
+      var fade=st>1.05?Math.max(0,1-(st-1.05)/.65):1;
       mist.forEach(function(m){
         var mt=st-m.delay;if(mt<0)return;
-        var md=1-Math.exp(-mt*1.35);
-        var mx=ox+Math.cos(m.a)*m.sp*md*Math.min(W*.42,430);
-        var my=oy+Math.sin(m.a)*m.sp*md*Math.min(H*.34,330)-mt*22;
-        var mr=12+mt*m.grow;
+        var md=1-Math.exp(-mt*1.5);
+        var mx=ox+Math.cos(m.a)*m.sp*md*Math.min(W*.36,360);
+        var my=oy+Math.sin(m.a)*m.sp*md*Math.min(H*.30,300)-mt*14;
+        var mr=10+mt*m.grow;
         var g=ctx.createRadialGradient(mx,my,0,mx,my,mr);
-        var alpha=Math.min(.20,mt*.30)*fade;
+        var alpha=Math.min(.13,mt*.20)*fade;
         g.addColorStop(0,"rgba(250,242,230,"+alpha.toFixed(3)+")");
         g.addColorStop(1,"rgba(250,242,230,0)");
         ctx.fillStyle=g;ctx.beginPath();ctx.arc(mx,my,mr,0,Math.PI*2);ctx.fill();
       });
       particles.forEach(function(pt){
         var lt=st-pt.delay;if(lt<0)return;
-        var drag=1-Math.exp(-lt*1.9);
-        var px=ox+Math.cos(pt.a)*pt.sp*drag*Math.min(W*.48,520)+pt.drift*lt;
-        var py=oy+Math.sin(pt.a)*pt.sp*drag*Math.min(H*.40,390)-lt*34+lt*lt*42;
-        var alpha=Math.min(.95,lt*3.2)*fade*(1-pt.sp*.35);
-        ctx.fillStyle=pt.gold?"rgba(232,200,122,"+alpha.toFixed(3)+")":"rgba(255,250,240,"+alpha.toFixed(3)+")";
-        ctx.beginPath();ctx.arc(px,py,pt.size*(1+drag*1.5),0,Math.PI*2);ctx.fill();
+        var drag=1-Math.exp(-lt*2.1);
+        var px=ox+Math.cos(pt.a)*pt.sp*drag*Math.min(W*.40,420)+pt.drift*lt;
+        var py=oy+Math.sin(pt.a)*pt.sp*drag*Math.min(H*.34,340)+lt*lt*30;
+        var alpha=Math.min(.8,lt*3.0)*fade*(1-pt.sp*.45);
+        ctx.fillStyle="rgba(255,250,240,"+alpha.toFixed(3)+")";
+        ctx.beginPath();ctx.arc(px,py,pt.size,0,Math.PI*2);ctx.fill();
       });
     }
-    if(t>=4.85&&phase==="run")reveal();
+    if(t>=4.6&&phase==="run")reveal();
   }
   raf=requestAnimationFrame(tick);
   pre.addEventListener("click",function(){
     var t=(performance.now()-t0)/1000+tSkip;
-    if(t<3.55)tSkip+=3.55-t;          /* tap = seedha press/spray par */
+    if(t<3.15)tSkip+=3.15-t;          /* tap = seedha press/spray par */
     else if(phase==="run")reveal();   /* spray ke doran tap = home */
   });
 })();
