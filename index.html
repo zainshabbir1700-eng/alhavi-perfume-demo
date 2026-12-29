@@ -24,19 +24,20 @@ a{color:inherit;text-decoration:none}
 #preloader.done{opacity:0;visibility:hidden;pointer-events:none}
 #introCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:4;pointer-events:none}
 #introStage{position:absolute;inset:0;z-index:2;perspective:1100px;pointer-events:none}
-#introBottle{position:absolute;left:50%;top:52%;width:min(46vw,252px);aspect-ratio:417/662;transform:translate(-50%,-50%);transform-style:preserve-3d;will-change:transform}
+#introBottle{position:absolute;left:50%;top:50%;width:min(38vw,192px);aspect-ratio:604/1474;transform:translate(-50%,-50%);transform-style:preserve-3d;will-change:transform}
 .intro-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;transform-style:preserve-3d}
 .intro-face.back{transform:rotateY(180deg)}
-.intro-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;user-select:none;-webkit-user-drag:none}
-.intro-body{position:absolute;inset:0;z-index:1;clip-path:inset(21.2% 0 0 0)}
-.intro-cap{position:absolute;inset:0;z-index:3;clip-path:inset(0 0 75.8% 0);will-change:transform;transform-origin:50% 12%}
-.intro-nozzle{position:absolute;z-index:2;left:50%;top:9.5%;width:24%;height:15%;transform:translateX(-50%);will-change:transform}
+.intro-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;user-select:none;-webkit-user-drag:none;filter:drop-shadow(0 22px 20px rgba(90,35,10,.28))}
+.intro-face:after{content:"";position:absolute;z-index:2;left:9%;right:9%;top:25%;bottom:2%;border-radius:18px;background:linear-gradient(105deg,transparent 18%,rgba(255,255,255,.20) 38%,transparent 55%);mix-blend-mode:screen;pointer-events:none}
+.intro-body{position:absolute;inset:0;z-index:1;clip-path:inset(23.6% 0 0 0)}
+.intro-cap{position:absolute;inset:0;z-index:3;clip-path:inset(0 0 74.6% 0);will-change:transform;transform-origin:50% 12%}
+.intro-nozzle{position:absolute;z-index:2;left:50%;top:16.5%;width:21%;height:8.5%;transform:translateX(-50%);will-change:transform}
 .intro-nozzle:before{content:"";position:absolute;left:50%;bottom:-38%;width:38%;height:52%;transform:translateX(-50%);background:linear-gradient(90deg,#b98a3e,#f3d58b 45%,#a9782f);border-radius:2px}
 .intro-actuator{position:absolute;inset:0;border-radius:7% 7% 4% 4%;background:linear-gradient(90deg,#9c6d27 0%,#d9ae55 28%,#f7df9d 48%,#c99a42 72%,#8f6424 100%);box-shadow:inset 0 5px 7px rgba(255,255,255,.45),inset 0 -7px 9px rgba(90,55,10,.28)}
 .intro-actuator:after{content:"";position:absolute;left:50%;top:34%;width:15%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:#2b1608;box-shadow:inset 0 1px 2px #000}
-#introShadow{position:absolute;left:50%;top:calc(52% + 205px);width:min(58vw,320px);height:42px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(ellipse,rgba(90,20,24,.34),rgba(90,20,24,0) 68%);filter:blur(3px)}
-@media (max-width:680px){#introBottle{width:min(49vw,196px);top:51%}#introShadow{top:calc(51% + min(39vw,156px));width:min(66vw,260px)}}
-@media (max-height:620px){#introBottle{width:min(38vw,176px);top:50%}#introShadow{top:calc(50% + 145px)}}
+#introShadow{position:absolute;left:50%;top:calc(50% + 238px);width:min(48vw,280px);height:42px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(ellipse,rgba(90,20,24,.34),rgba(90,20,24,0) 68%);filter:blur(3px)}
+@media (max-width:680px){#introBottle{width:min(42vw,158px);top:50%}#introShadow{top:calc(50% + min(52vw,196px));width:min(56vw,220px)}}
+@media (max-height:620px){#introBottle{width:min(32vw,132px);top:50%}#introShadow{top:calc(50% + 166px)}}
 #mistVeil{position:absolute;inset:0;z-index:5;pointer-events:none;opacity:0;transition:opacity 1s ease;background:radial-gradient(ellipse at 50% 42%,rgba(246,238,228,.97) 0%,rgba(238,228,218,.98) 55%,#eee4da 100%)}
 #mistVeil.on{opacity:1}
 #preloader .pl-logo{position:absolute;top:26px;left:50%;transform:translateX(-50%);z-index:6;text-align:center;color:var(--oxblood);line-height:1;pointer-events:none;transition:opacity .6s ease}
@@ -409,14 +410,14 @@ body.travel-failed .p-bottle .bottle-art,body.travel-failed .tunnel-bottle .bott
     <div id="introShadow"></div>
     <div id="introBottle">
       <div class="intro-face front">
-        <div class="intro-body"><img class="intro-photo" src="bottles/cutout/royal-elegance.webp" alt=""></div>
+        <div class="intro-body"><img class="intro-photo" src="bottles/cutout/royal-elegance-intro.webp" alt=""></div>
         <div class="intro-nozzle"><div class="intro-actuator"></div></div>
-        <div class="intro-cap"><img class="intro-photo" src="bottles/cutout/royal-elegance.webp" alt=""></div>
+        <div class="intro-cap"><img class="intro-photo" src="bottles/cutout/royal-elegance-intro.webp" alt=""></div>
       </div>
       <div class="intro-face back">
-        <div class="intro-body"><img class="intro-photo" src="bottles/cutout/royal-elegance.webp" alt=""></div>
+        <div class="intro-body"><img class="intro-photo" src="bottles/cutout/royal-elegance-intro.webp" alt=""></div>
         <div class="intro-nozzle"><div class="intro-actuator"></div></div>
-        <div class="intro-cap"><img class="intro-photo" src="bottles/cutout/royal-elegance.webp" alt=""></div>
+        <div class="intro-cap"><img class="intro-photo" src="bottles/cutout/royal-elegance-intro.webp" alt=""></div>
       </div>
     </div>
   </div>
@@ -890,7 +891,8 @@ var pre=$("#preloader");
 
     var spin=easeInOut(clamp01((t-.3)/2.0));
     var bob=Math.sin(Math.min(t,2.6)*2.2)*7*(1-spin*.6);
-    bottle.style.transform="translate(-50%,calc(-50% + "+bob.toFixed(2)+"px)) rotateY("+(spin*360).toFixed(2)+"deg)";
+    var sway=Math.sin(spin*Math.PI*2)*26,tilt=Math.sin(spin*Math.PI*2)*1.4;
+    bottle.style.transform="translate(-50%,calc(-50% + "+bob.toFixed(2)+"px)) rotateY("+sway.toFixed(2)+"deg) rotateZ("+tilt.toFixed(2)+"deg)";
 
     var capT=easeInOut(clamp01((t-2.5)/.9));
     var lift=easeOut(clamp01((t-2.5)/.45));
@@ -908,7 +910,7 @@ var pre=$("#preloader");
     ctx.clearRect(0,0,W,H);
     if(t>=3.72){
       var st=t-3.72,rect=bottle.getBoundingClientRect();
-      var ox=rect.left+rect.width/2,oy=rect.top+rect.height*.145;
+      var ox=rect.left+rect.width/2,oy=rect.top+rect.height*.205;
       var fade=st>1.25?Math.max(0,1-(st-1.25)/.7):1;
       mist.forEach(function(m){
         var mt=st-m.delay;if(mt<0)return;
