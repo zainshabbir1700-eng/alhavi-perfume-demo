@@ -35,12 +35,12 @@ a{color:inherit;text-decoration:none}
 #skipBtn:hover{background:var(--oxblood);color:var(--cream)}
 @media (max-width:680px){#preloader .pl-logo{top:20px}.pl-tag{font-size:15px;bottom:72px}}
 /* Header */
-header{position:fixed;top:0;left:0;right:0;z-index:90;display:flex;align-items:flex-start;justify-content:space-between;padding:18px 26px;pointer-events:none}
+header{position:fixed;top:0;left:0;right:0;z-index:90;display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:14px 26px 12px;pointer-events:none;background:rgba(238,228,218,.94);border-bottom:1px solid rgba(110,26,30,.14);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(10px)}
 header>*{pointer-events:auto}
 .lang-pill{display:flex;align-items:center;border:1px solid rgba(110,26,30,.45);border-radius:999px;padding:3px;background:rgba(238,228,218,.55);backdrop-filter:blur(6px)}
 .lang-pill span{font-size:11px;font-weight:800;letter-spacing:.12em;padding:7px 13px;border-radius:999px;color:var(--oxblood)}
 .lang-pill span.on{background:var(--oxblood);color:var(--cream)}
-.logo{text-align:center;color:var(--oxblood);line-height:1}
+.logo{text-align:center;color:var(--oxblood);line-height:1;white-space:nowrap;flex:0 0 auto}
 .logo svg{display:block;margin:0 auto 4px}
 .logo .logo-name{font-family:var(--serif);font-size:24px;letter-spacing:.34em;text-indent:.34em;font-weight:600}
 .logo .logo-sub{font-family:var(--serif);font-style:italic;font-size:14px;color:var(--accent);margin-top:2px}
@@ -83,7 +83,7 @@ header>*{pointer-events:auto}
 .arrow-btn:hover{background:var(--cream);color:var(--oxblood)}
 .scroll-hint{letter-spacing:.32em;text-indent:.32em;font-size:11px;font-weight:800}
 /* common */
-section{position:relative}
+section{position:relative;scroll-margin-top:118px}
 .wrap{max-width:1440px;margin:0 auto;padding:0 34px}
 .giant{font-weight:800;letter-spacing:-.02em;line-height:.92;text-transform:uppercase}
 .reveal{opacity:0;transform:translateY(34px);transition:opacity .9s ease,transform .9s ease}
@@ -293,7 +293,10 @@ section{position:relative}
 .stats{padding-right:250px}
 #storyDock{position:absolute;right:34px;top:118px;width:205px;aspect-ratio:.64}
 #yoursDock{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);width:168px;aspect-ratio:.64}
-#wornDock{width:118px;aspect-ratio:.64;align-self:center}
+#wornDock{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);width:150px;aspect-ratio:.64;z-index:2}
+.worn-card.has-dock .worn-face>svg{opacity:0}
+.worn-face>svg{transition:opacity .4s ease}
+body.travel-failed .worn-card.has-dock .worn-face>svg{opacity:1}
 #reviews .wrap{position:relative}
 #reviews .sec-title{max-width:calc(100% - 168px)}
 #reviewsDock{position:absolute;right:34px;top:96px;width:124px;aspect-ratio:.64}
@@ -319,7 +322,7 @@ body.travel-failed .p-bottle svg,body.travel-failed .tunnel-bottle svg,body.trav
   #storyDock{width:86px;right:16px;top:96px}
   #yoursDock{width:132px}
   .tunnel-bottle{width:min(26vh,182px)}
-  #wornDock{width:82px}
+  #wornDock{width:132px}
   #reviews .sec-title{max-width:calc(100% - 108px)}
   #reviewsDock{width:84px;right:18px;top:88px}
   #contactDock{width:112px;height:175px}
@@ -335,11 +338,19 @@ body.travel-failed .p-bottle svg,body.travel-failed .tunnel-bottle svg,body.trav
   .review-grid{grid-template-columns:1fr}
 }
 @media(max-width:680px){
-  header{padding:14px 14px}
-  .logo .logo-name{font-size:17px}
-  .logo .logo-sub{font-size:12px}
-  .menu-pill{padding:10px 16px}
-  .lang-pill span{padding:6px 9px}
+  header{padding:10px 12px 8px;gap:6px}
+  .logo svg{width:20px;height:25px}
+  .logo .logo-name{font-size:14px;letter-spacing:.2em;text-indent:.2em}
+  .logo .logo-sub{font-size:11px}
+  .head-right{gap:7px}
+  .menu-pill{padding:9px 12px;letter-spacing:.16em;text-indent:.16em;font-size:10px}
+  .bag-btn{width:42px;height:42px;flex-basis:42px}
+  .lang-pill span{padding:6px 8px;font-size:10px}
+  #worn{padding-top:118px}
+  .worn-head{flex-direction:column;align-items:flex-start;gap:14px}
+  .worn-title{font-size:clamp(44px,13vw,58px)}
+  .filters{gap:8px;margin-bottom:4px}
+  .filters button{padding:9px 15px;letter-spacing:.16em;font-size:10px}
   .wrap{padding:0 20px}
   .home-left{left:20px;top:15%;max-width:250px}
   .home-left h1{font-size:23px}
@@ -1320,6 +1331,16 @@ setStage(0);
     track.appendChild(c);
   });
   dragScroll(track);
+  var wornDock=document.getElementById("wornDock");
+  function attachWornDock(){
+    var first=null;
+    $$(".worn-card",track).forEach(function(card){
+      card.classList.remove("has-dock");
+      if(!first&&card.style.display!=="none")first=card;
+    });
+    if(first&&wornDock){first.classList.add("has-dock");first.querySelector(".worn-face").appendChild(wornDock);}
+  }
+  attachWornDock();
   $$("#wornFilters button").forEach(function(b){
     b.addEventListener("click",function(){
       $$("#wornFilters button").forEach(function(x){x.classList.toggle("on",x===b)});
@@ -1328,6 +1349,7 @@ setStage(0);
         card.style.display=(f==="ALL"||card.dataset.cat===f)?"":"none";
       });
       track.scrollLeft=0;
+      attachWornDock();
     });
   });
 })();
@@ -1512,8 +1534,10 @@ if(window.gsap&&window.ScrollTrigger){
     if(!keys.length)measure();
     var y=window.scrollY||0,vw=window.innerWidth;
     /* yours card horizontal drag se hile to dock x live lo, screen ke andar rakho */
-    var yd=document.getElementById("yoursDock");
-    if(yd){var yr=yd.getBoundingClientRect();keys.forEach(function(k){if(k.id==="yoursDock")k.x=Math.max(64,Math.min(vw-64,yr.left+yr.width/2));});}
+    ["yoursDock","wornDock"].forEach(function(did){
+      var dn=document.getElementById(did);
+      if(dn){var dr=dn.getBoundingClientRect();if(dr.width)keys.forEach(function(k){if(k.id===did)k.x=Math.max(64,Math.min(vw-64,dr.left+dr.width/2));});}
+    });
     var a=keys[0],b=keys[keys.length-1],t=0;
     if(y<=keys[0].scroll){a=b=keys[0];}
     else if(y>=keys[keys.length-1].scroll){a=b=keys[keys.length-1];}
@@ -1546,8 +1570,7 @@ if(window.gsap&&window.ScrollTrigger){
   window.addEventListener("resize",function(){measure();render();},{passive:true});
   window.addEventListener("load",function(){measure();render();});
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){measure();render();});
-  var otherTrack=$("#otherTrack");
-  if(otherTrack)otherTrack.addEventListener("scroll",render,{passive:true});
+  ["#otherTrack","#wornTrack"].forEach(function(sel){var tr=$(sel);if(tr)tr.addEventListener("scroll",render,{passive:true});});
   if(window.gsap&&window.ScrollTrigger){
     ScrollTrigger.create({
       start:0,end:function(){return ScrollTrigger.maxScroll(window)},
